@@ -45,14 +45,14 @@ h1,h2,h3,.bh{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media(max-width:430px){.snd span{display:none}.snd{padding:0 11px}.logo{font-size:20px}.seg button{padding:8px 10px;font-size:13px}}
 /* hero */
-.hero{position:relative;height:calc(100svh - 60px);min-height:520px;max-height:900px;overflow:hidden;background:#2a0705;color:#fff}
+.hero{position:relative;height:calc(100svh - 60px);min-height:520px;max-height:900px;overflow:hidden;background:#111;color:#fff}
 .hero .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,transform 7s ease-out;transform:scale(1.08)}
 .hero .sl.on{opacity:1;transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(70,8,6,.45),rgba(40,4,3,.82))}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),rgba(0,0,0,.6))}
 .hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
 .tag{display:inline-block;background:var(--yel);color:#3a0a08;font-weight:900;font-size:14px;padding:6px 14px;border-radius:999px}
 .hero h1 em{font-style:normal;color:var(--yel)}.hero h1{font-size:clamp(42px,10vw,84px);margin-top:18px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
-.hero p{font-size:clamp(17px,2.6vw,21px);margin:16px 0 0;max-width:30em;color:#ffe9e4}
+.hero p{font-size:clamp(17px,2.6vw,21px);margin:16px 0 0;max-width:30em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .hero .pr{margin-top:22px;display:flex;align-items:baseline;gap:10px;justify-content:center;flex-wrap:wrap}
 .hero .pr .bh{font-size:clamp(48px,12vw,92px);color:var(--yel)}
 .hero .pr span{font-weight:700}
