@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://duksan-back-meat.github.io/sitemap.xml
