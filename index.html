@@ -3,125 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>덕산뒷고기 공식 홈페이지</title>
-<meta name="claude:search" content="대구의 국내산 뒷고기·냉삼 전문 고깃집 덕산뒷고기의 공식 홈페이지 시안입니다. 칠곡본점과 동대구점을 골라 메뉴와 가격, 매장 사진, 위치를 보고 전화·예약·길찾기 버튼을 누를 수 있습니다. 검정과 금색, 빨간 간판 색을 쓴 모바일 중심 식당 랜딩 페이지입니다.">
-<meta name="description" content="국내산 S등급 뒷고기·냉삼 전문점 덕산뒷고기. 뒷고기모음 120g 6,900원. 대구 칠곡본점·동대구점.">
-<meta property="og:title" content="덕산뒷고기 | 국내산 뒷고기·냉삼 전문점">
-<meta property="og:description" content="뒷고기모음 120g 6,900원 · 칠곡본점 4주년 소주·맥주 2,000원">
-<meta property="og:image" content="https://duksan-back-meat.github.io/img/hero4.jpg">
+<title>덕산뒷고기 홈페이지 시안 2</title>
+<meta name="claude:search" content="대구 뒷고기·냉삼 전문점 덕산뒷고기 홈페이지의 두 번째 시안입니다. 고기 사진이 화면을 채우는 첫 화면, 빨간 바탕의 가게 소개, 숫자로 보는 가게, 메뉴, 자주 묻는 질문, 오시는 길로 이어지고 아래에 전화·길찾기 버튼이 붙어 있습니다. 대형 프랜차이즈 창업 사이트처럼 빨강·검정·노랑을 크게 쓴 모바일 랜딩 페이지입니다.">
+<meta name="description" content="국내산 S등급 뒷고기·냉삼 전문점 덕산뒷고기. 뒷고기 모듬 120g 6,900원. 대구 칠곡본점·동대구점.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 동네 단골 고깃집 사장님 말투, 짧고 힘 있게. 광고 보고 들어온 손님이 3초 안에 "가 보자"
-   IDEA: 가게 앞 빨간 간판과 백릿 메뉴판 — 불판 위 연기, 금색 가격표
-   PICTURE: 첫 화면은 불판 위 뒷고기 사진 한 장이 화면을 채우고, 그 위에 6,900원
-   COLOUR: 숯불 검정 바탕 + 간판 빨강(버튼) + 메뉴판 금색(가격), 로고 초록은 "덕산"에만
-   TYPE/LAYOUT: Black Han Sans 간판 글씨 + Noto Sans KR 본문, 모바일 한 줄 세로 흐름, 아래 고정 버튼 3개 */
-:root{color-scheme:dark;--bg:#14100d;--bg2:#1e1813;--card:#261e18;--ink:#f6efe6;--mut:#bfb2a3;--gold:#f0bd55;--red:#e0261d;--green:#22a447;--line:#3a2f26}
+:root{color-scheme:light;--red:#d71920;--red2:#a80f15;--blk:#151313;--yel:#ffc629;--ink:#1c1817;--mut:#6d6461;--bg:#fff;--soft:#f6f2ef;--line:#e7dfda;--green:#1f9a44}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-a{color:inherit}
-img{display:block;max-width:100%}
-h1,h2,.bh{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,6vw,44px)}
-.wrap{max-width:1100px;margin:0 auto}
-.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
-.logo{font-family:"Black Han Sans",sans-serif;font-size:24px;letter-spacing:.5px;text-decoration:none}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3,.bh{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,9vw,110px) 0}
+.eng{font-family:"Black Han Sans",sans-serif;font-size:clamp(20px,4vw,28px);color:var(--yel);letter-spacing:.5px}
+.ttl{font-size:clamp(32px,7vw,52px);margin-top:6px}
+.ctr{text-align:center}
+.logo{font-family:"Black Han Sans",sans-serif;font-size:24px;text-decoration:none;white-space:nowrap}
 .logo b{font-weight:400;color:var(--green)}.logo i{font-style:normal;color:var(--red)}
-/* 상단 바 */
-.top{position:sticky;top:0;z-index:20;background:rgba(20,16,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,18px)}
-.seg{display:flex;background:var(--card);border-radius:999px;padding:3px;border:1px solid var(--line)}
+/* top */
+.top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
+.tr{display:flex;gap:8px;align-items:center}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:3px}
 .seg button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mut);white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--gold);color:#1a120a}
-.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-/* 히어로 */
-.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:zoom 14s ease-out both}
-@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.hero img{animation:none}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,13,.15) 0%,rgba(20,16,13,.35) 45%,rgba(20,16,13,.96) 100%)}
-.hero .in{position:relative;z-index:1;width:100%;max-width:1100px;margin:0 auto;padding:0 max(5vw,18px) 40px}
-.tag{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:6px 12px;border-radius:6px;margin-bottom:14px}
-.hero h1{font-size:clamp(40px,10vw,76px)}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero p{font-size:18px;color:#efe3d4;margin:12px 0 0;max-width:34em}
-.price{display:flex;align-items:baseline;gap:10px;margin-top:18px;flex-wrap:wrap}
-.price .bh{font-size:clamp(46px,12vw,84px);color:var(--gold);text-shadow:0 2px 18px rgba(0,0,0,.5)}
-.price span{font-weight:700;color:#efe3d4}
-/* 행동 버튼 */
-.cta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:12px;text-decoration:none;font-weight:900;font-size:16px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.btn small{font-weight:400;font-size:12px;color:var(--mut)}
-.btn.main{background:var(--red);border-color:var(--red);color:#fff}.btn.main small{color:#ffd9d6}
-.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(20,16,13,.96);border-top:1px solid var(--line);padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom))}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.snd{all:unset;cursor:pointer;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:13px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.snd[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:430px){.snd span{display:none}.snd{padding:0 11px}.logo{font-size:20px}.seg button{padding:8px 10px;font-size:13px}}
+/* hero */
+.hero{position:relative;height:calc(100svh - 60px);min-height:520px;max-height:900px;overflow:hidden;background:#2a0705;color:#fff}
+.hero .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,transform 7s ease-out;transform:scale(1.08)}
+.hero .sl.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(70,8,6,.45),rgba(40,4,3,.82))}
+.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+.tag{display:inline-block;background:var(--yel);color:#3a0a08;font-weight:900;font-size:14px;padding:6px 14px;border-radius:999px}
+.hero h1 em{font-style:normal;color:var(--yel)}.hero h1{font-size:clamp(42px,10vw,84px);margin-top:18px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.hero p{font-size:clamp(17px,2.6vw,21px);margin:16px 0 0;max-width:30em;color:#ffe9e4}
+.hero .pr{margin-top:22px;display:flex;align-items:baseline;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero .pr .bh{font-size:clamp(48px,12vw,92px);color:var(--yel)}
+.hero .pr span{font-weight:700}
+.dots{position:absolute;z-index:3;left:0;right:0;bottom:28px;display:flex;gap:12px;justify-content:center;align-items:center}
+.dots button{all:unset;cursor:pointer;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.45)}
+.dots button[aria-current=true]{background:#fff}
+.dots .pz{width:28px;height:28px;border-radius:0;background:none;color:#fff;font-weight:900;display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){.hero .sl{transition:none;transform:none}.mq span{animation:none}}
+/* dock */
+.dock{position:fixed;z-index:50;left:0;right:0;bottom:0;background:var(--red);border-radius:22px 22px 0 0;padding:12px max(4vw,12px) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.18)}
 .dock .cta{max-width:640px;margin:0 auto}
-/* 행사 */
-.event{background:linear-gradient(135deg,#7d0f0a,#c41c14 60%,#8f120c);text-align:center}
-.event .k{font-weight:900;color:#ffd98a;font-size:15px}
-.event .k{font-size:20px;color:#fff}
-.event .yr{font-family:"Black Han Sans";font-size:clamp(88px,26vw,180px);line-height:.95;color:#ffd257;text-shadow:0 4px 0 #5a0905,0 0 30px rgba(255,200,80,.35)}
-.event .k2{display:inline-block;margin-top:8px;background:#ffd257;color:#7d0f0a;font-weight:900;font-size:clamp(20px,5vw,28px);padding:4px 18px;border-radius:8px}
-.event h2{font-size:clamp(34px,8vw,60px);margin-top:22px}
-.event .big{font-family:"Black Han Sans";font-size:clamp(72px,20vw,150px);line-height:1;color:#ffd257;text-shadow:0 4px 0 #5a0905}
-.event p{margin:8px 0 0;color:#ffe8e3}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
-.chip{background:rgba(0,0,0,.28);border:1px solid rgba(255,217,138,.5);border-radius:999px;padding:8px 14px;font-weight:700}
-/* 왜 덕산 */
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:24px}
-.why div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.why img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.why h3{margin:14px 16px 4px;font-size:19px}
-.why p{margin:0 16px 16px;color:var(--mut);font-size:15px}
-.lead{color:var(--mut);margin:10px 0 0;max-width:40em}
-/* 메뉴 */
-.sets{display:grid;gap:10px;margin-top:22px}
-.set{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.set.best{border-color:var(--gold);background:linear-gradient(90deg,#3a2a12,var(--bg2))}
-.set .won{flex:none;font-size:20px}.set b{font-size:18px}.set div span{display:block;color:var(--mut);font-size:14px}
-.won{font-family:"Black Han Sans";color:var(--gold);font-size:22px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:10px;margin-top:22px}
-.item{background:#0e0b09;color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.item img{width:100%;aspect-ratio:5/4;object-fit:cover}
-.item .t{padding:8px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
-.item b{font-size:17px;line-height:1.3}.item small{color:var(--mut)}
-.item .won{color:var(--gold);font-size:21px;margin-top:auto}
-.sg{margin-top:18px}.sg .won{font-size:19px}.sides{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:0 28px;margin-top:18px}
-.sides div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
-.sides span:last-child{font-weight:700;color:var(--gold);white-space:nowrap}
-h3.sub{font-size:22px;margin:40px 0 0;font-family:"Black Han Sans";font-weight:400}
-.note{font-size:13px;color:var(--mut);margin-top:14px}
-/* 사진 */
-.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:22px;scrollbar-width:thin}
-.gal img{flex:none;width:min(80vw,420px);aspect-ratio:4/5;object-fit:cover;border-radius:14px;scroll-snap-align:start}
-.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-.galnav button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
-/* 매장 정보 */
-.shop{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
-@media(min-width:800px){.shop{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
-.shop img{width:100%;height:100%;min-height:240px;max-height:420px;object-fit:cover;border-radius:16px}
-.info{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
-.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:0 0 18px}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.2;text-align:center;min-height:54px;border-radius:999px;text-decoration:none;font-weight:900;font-size:17px;color:#fff;background:#9e0d12}
+.pill.k{background:var(--blk)}
+.pill small{font-weight:400;font-size:12px;opacity:.8}
+.fab{position:fixed;z-index:51;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;background:var(--yel);color:#2b0a08;display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.15;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+/* why */
+.why{background:var(--red);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:36px}
+.card{position:relative;border-radius:22px;overflow:hidden;min-height:250px;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:rgba(20,6,5,.55)}
+.card div{position:relative;z-index:1}
+.card h3{font-size:clamp(26px,5vw,32px)}
+.card p{margin:10px 0 0;font-size:15px;color:#ffe9e4}
+/* event */
+.event{background:var(--blk);color:#fff}
+.ev{display:grid;gap:26px;align-items:center}
+@media(min-width:860px){.ev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ev .yr{font-family:"Black Han Sans";font-size:clamp(110px,28vw,230px);line-height:.9;color:var(--yel)}
+.ev .k{font-weight:900;font-size:20px}
+.ev .big{font-family:"Black Han Sans";font-size:clamp(64px,16vw,120px);line-height:1;color:#fff}
+.ev .big em{font-style:normal;color:var(--yel)}
+.ev p{color:#d8cfcc;margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--yel);color:var(--yel);border-radius:999px;padding:8px 14px;font-weight:700}
+/* marquee + numbers */
+.mq{overflow:hidden;white-space:nowrap;padding:34px 0 0}
+.mq span{display:inline-block;font-family:"Black Han Sans";font-size:clamp(64px,14vw,150px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--red);animation:mq 28s linear infinite;padding-right:.4em}
+@keyframes mq{to{transform:translateX(-100%)}}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
+@media(min-width:860px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.num{background:var(--soft);border-radius:20px;padding:24px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.num .bh{font-size:clamp(34px,8vw,48px)!important;color:var(--red);white-space:nowrap}
+.num b{display:block;margin-top:8px;font-size:17px}
+.num span{color:var(--mut);font-size:14px}
+/* menu */
+.menu{background:var(--soft)}
+.menu .eng{color:var(--red)}
+.sets{display:grid;gap:12px;margin-top:30px}
+@media(min-width:860px){.sets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.set{background:#fff;border-radius:20px;padding:22px;border:2px solid transparent;display:flex;flex-direction:column;gap:6px}
+.set.best{border-color:var(--red)}
+.set .badge{align-self:flex-start;background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}
+.set b{font-size:20px}.set span{color:var(--mut);font-size:15px}
+.won{font-family:"Black Han Sans";color:var(--red);font-size:26px;white-space:nowrap}
+.sub{font-size:26px;margin:46px 0 0}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 8px;scrollbar-width:thin}
+.item{flex:none;width:min(62vw,240px);scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.item img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.item .t{padding:12px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.item b{font-size:18px;line-height:1.3}.item small{color:var(--mut)}
+.item .won{font-size:23px;margin-top:auto}
+.item .new{align-self:flex-start;background:var(--yel);font-weight:900;font-size:12px;padding:2px 9px;border-radius:999px;margin-bottom:4px}
+.nav{display:flex;gap:8px;justify-content:flex-end}
+.nav button{all:unset;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:22px;font-weight:700}
+.sides{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 28px;margin-top:10px}
+.sides div{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.sides span:last-child{font-weight:900;color:var(--red);white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+/* gallery */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0 8px;scrollbar-width:thin}
+.gal img{flex:none;width:min(80vw,420px);aspect-ratio:4/5;object-fit:cover;border-radius:22px;scroll-snap-align:start}
+/* faq */
+.faq{background:var(--blk);color:#fff}
+.qa{max-width:860px;margin:30px auto 0;display:grid;gap:10px}
+details{background:#221f1e;border-radius:16px}
+summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q.";color:var(--yel);font-family:"Black Han Sans";margin-right:8px}
+summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--yel)}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 20px 18px;color:#d8cfcc}
+/* visit */
+.shop{display:grid;gap:18px;margin-top:30px}
+@media(min-width:860px){.shop{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.shop img{width:100%;height:100%;min-height:240px;max-height:440px;object-fit:cover;border-radius:22px}
+.info{background:var(--soft);border-radius:22px;padding:24px}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px;margin:0 0 20px}
 .info dt{color:var(--mut);font-size:14px;padding-top:2px}.info dd{margin:0;font-weight:700}
-.info dd a{color:var(--gold)}
+.info dd a{color:var(--red)}
 .copy{all:unset;cursor:pointer;font-size:13px;color:var(--mut);text-decoration:underline;margin-left:6px}
-.other{margin-top:14px;font-size:15px;color:var(--mut)}
-.other button{all:unset;cursor:pointer;color:var(--gold);font-weight:700;text-decoration:underline}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
-footer a{color:var(--ink)}
+.info .pill{font-size:16px}
+.other{margin-top:16px;font-size:15px;color:var(--mut)}
+.other a{color:var(--red);font-weight:700;text-decoration:underline}
+footer{background:#0f0d0d;color:#a99f9b;font-size:14px;padding:40px 0 48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between}
+footer a{color:#fff}
 [hidden]{display:none!important}
-.tr{display:flex;align-items:center;gap:8px}
-.snd{all:unset;cursor:pointer;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:13px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:4px}
-.snd[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
-.snd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media(max-width:420px){.snd span{display:none}.snd{padding:0 11px}}
-@media(min-width:900px){body{padding-bottom:0}.dock{display:none}.hero .cta{max-width:560px;margin-top:26px}}
-@media(max-width:899px){.hero .cta{display:none}}
-@media(max-width:420px){.logo{font-size:20px}.seg button{padding:8px 10px;font-size:13px}}
+
+/* PC */
+.hero .hc{display:none}
+.num .bh,.ev .yr,.ev .big{white-space:nowrap}
+@media(min-width:900px){
+ body{padding-bottom:0}.dock,.fab{display:none}
+ .hero .hc{display:grid;width:min(520px,100%);margin-top:28px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:320px}.card h3{font-size:28px}.card{padding:26px 22px}
+ .ev .yr{font-size:clamp(110px,14vw,210px)}.ev .big{font-size:clamp(64px,7.5vw,110px)}
+ .num .bh{font-size:clamp(40px,4.6vw,68px)}
+ .item{width:260px}
+}
+@media(min-width:1240px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.card{min-height:380px}.card h3{font-size:26px}.card{padding:22px 18px}}
+@media(max-width:899px){.num .bh{font-size:clamp(34px,10vw,60px)}}
+
+/* 메뉴 사진 한눈에 (격자) */
+.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;gap:12px}
+.rail .item{width:auto}
+@media(min-width:700px){.rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.rail{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.menu .nav{display:none}
 </style>
 </head>
 <body>
@@ -134,60 +174,65 @@ footer a{color:var(--ink)}
   </div></div>
 </div></header>
 
-<section class="hero" id="top">
-  <img src="img/hero4.jpg" alt="불판 위에서 뒷고기를 잘라 굽는 모습" fetchpriority="high">
+<section class="hero" id="top" aria-label="대표 사진">
+  <img class="sl on" src="img/hero4.jpg" alt="불판 위 뒷고기" fetchpriority="high">
+  <img class="sl" src="img/table2.jpg" alt="덕산뒷고기 한 상 차림" loading="lazy">
+  <img class="sl" src="img/grill.jpg" alt="불판 위에서 익는 고기" loading="lazy">
   <div class="in">
-    <span class="tag" data-only="chilgok">칠곡본점 4주년 · 소주·맥주 2,000원</span>
-    <span class="tag" data-only="dongdaegu" hidden>동대구점 · 대형스크린 스포츠중계</span>
+    <span class="tag">옛날 뒷고기집 그 맛 그대로</span>
     <h1>국내산 S등급<br><em>뒷고기</em>·냉삼 전문점</h1>
-    <p>돼지 한 마리에서 조금씩만 나오는 특수부위를 매일 손질합니다. 120g 6,900원이라 부담 없이 드셔도 됩니다.</p>
-    <div class="price"><span class="bh">6,900원</span><span>뒷고기 모듬 120g</span></div>
-    <div class="cta" data-cta></div>
+    <p>돼지 한 마리에서 조금씩만 나오는 특수부위를 매일 손질합니다.</p>
+    
   </div>
+  <div class="dots" id="dots"></div>
 </section>
 
-<section class="band event" data-only="chilgok" id="event"><div class="wrap">
-  <div class="k">칠곡본점 오픈</div>
-  <div class="yr">4주년</div>
-  <div class="k2">감사 할인 행사</div>
-  <h2>소주 · 맥주</h2>
-  <div class="big">2,000원</div>
-  <p>4년 동안 찾아 주신 단골손님들께 감사드리며 준비했습니다.</p>
-  <div class="chips"><span class="chip">생맥주(한맥) 무한리필 1인 6,900원</span><span class="chip">신메뉴 4종 출시</span></div>
-</div></section>
-
-<section class="band" id="why"><div class="wrap">
-  <h2>덕산뒷고기에 오시면</h2>
-  <p class="lead">칠곡과 동대구에서 동네 손님, 회식 손님이 많이 찾는 고깃집입니다.</p>
-  <div class="why">
-    <div><img src="img/grill.jpg" alt="불판 위 뒷고기" loading="lazy"><h3>국내산 S등급 고기만</h3><p>뽈살·목덜미살·갈매기살 모두 국내산 S등급만 씁니다.</p></div>
-    <div><img src="img/table2.jpg" alt="위에서 본 덕산뒷고기 한 상 차림" loading="lazy"><h3>세트 하나로 푸짐한 한 상</h3><p>덕산세트 45,000원부터, 고기에 차돌된장찌개·국수·주먹밥까지 나옵니다.</p></div>
-    <div><img data-img="screen" src="img/inside.jpg" alt="매장 안 대형 스크린" loading="lazy"><h3>대형 스크린 스포츠 중계</h3><p>야구·축구 보면서 한잔. 단체·회식 자리도 넉넉합니다.</p></div>
-    <div><img data-img="self" src="img/selfbar.jpg" alt="셀프바" loading="lazy"><h3>셀프바 무한 이용</h3><p>쌈채소, 반찬, 소스는 셀프바에서 마음껏 가져다 드세요.</p></div>
+<section class="band why" id="why"><div class="wrap ctr">
+  <div class="eng">WHY DUKSAN?</div>
+  <h2 class="ttl">덕산뒷고기에 오시면</h2>
+  <p hidden style="margin:12px 0 0;color:#ffe1dc">칠곡과 동대구에서 동네 손님, 회식 손님이 많이 찾는 고깃집입니다.</p>
+  <div class="cards">
+    <div class="card"><img src="img/grill.jpg" alt="" loading="lazy"><div><h3>국내산 S등급 고기만</h3><p>뽈살·목덜미살·갈매기살 모두 국내산 S등급만 씁니다.</p></div></div>
+    <div class="card"><img src="img/table2.jpg" alt="" loading="lazy"><div><h3>세트 하나로 푸짐한 한 상</h3><p>덕산세트 45,000원부터, 고기에 차돌된장찌개·주먹밥까지 나옵니다.</p></div></div>
+    <div class="card"><img data-img="screen" src="img/inside.jpg" alt="" loading="lazy"><div><h3>대형 스크린 스포츠 중계</h3><p>야구·축구 보면서 한잔. 단체·회식 자리도 넉넉합니다.</p></div></div>
+    <div class="card"><img data-img="self" src="img/selfbar.jpg" alt="" loading="lazy"><div><h3>셀프바 무한 이용</h3><p>쌈채소, 반찬, 소스는 셀프바에서 마음껏 가져다 드세요.</p></div></div>
   </div>
 </div></section>
 
-<section class="band" id="menu" style="background:var(--bg2)"><div class="wrap">
-  <h2>메뉴</h2>
-  <p class="lead">처음 오셨다면 덕산세트 1번을 추천합니다.</p>
+<div class="mq" aria-hidden="true"><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span></div>
+<section class="band" style="padding-top:30px" aria-label="숫자로 보는 덕산뒷고기"><div class="wrap">
+  <h2 class="ttl" style="text-align:center">숫자로 보는 덕산뒷고기</h2>
+  <div class="nums" id="nums"></div>
+</div></section>
+
+<section class="band menu" id="menu"><div class="wrap">
+  <div class="eng">MENU</div>
+  <h2 class="ttl">처음 오셨다면 덕산세트 1번</h2>
   <div class="sets" id="sets"></div>
-  <h3 class="sub" id="mainsT">고기 · 신메뉴</h3>
-  <div class="grid" id="mains"></div>
-  <h3 class="sub">식사 · 사이드</h3>
-  <div id="sides"></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:46px"><h3 class="sub" id="mainsT" style="margin:0">고기 · 신메뉴</h3><div class="nav"><button type="button" data-r="mains" data-g="-1" aria-label="이전 메뉴">‹</button><button type="button" data-r="mains" data-g="1" aria-label="다음 메뉴">›</button></div></div>
+  <div class="rail" id="mains" tabindex="0" aria-label="고기 메뉴 넘겨 보기"></div>
   <p class="note">뒷고기: 뽈살·목덜미살·갈매기살 / 생막창은 키위숙성. 가격은 매장 사정에 따라 바뀔 수 있습니다.</p>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:40px"><h3 class="sub" style="margin:0">식사 · 사이드</h3><div class="nav"><button type="button" data-r="sidesR" data-g="-1" aria-label="이전 사이드">‹</button><button type="button" data-r="sidesR" data-g="1" aria-label="다음 사이드">›</button></div></div>
+  <div class="rail" id="sidesR" tabindex="0" aria-label="사이드 메뉴 넘겨 보기"></div>
+  <div class="sides" id="sides"></div>
 </div></section>
 
 <section class="band" id="photos"><div class="wrap">
-  <h2>매장 사진</h2>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><h2 class="ttl">매장 사진</h2><div class="nav"><button type="button" data-r="gal" data-g="-1" aria-label="이전 사진">‹</button><button type="button" data-r="gal" data-g="1" aria-label="다음 사진">›</button></div></div>
   <div class="gal" id="gal" tabindex="0" aria-label="매장 사진 넘겨 보기"></div>
-  <div class="galnav"><button type="button" data-g="-1" aria-label="이전 사진">‹</button><button type="button" data-g="1" aria-label="다음 사진">›</button></div>
 </div></section>
 
-<section class="band" id="visit" style="background:var(--bg2)"><div class="wrap">
-  <h2 id="shopName">칠곡본점 오시는 길</h2>
+<section class="band faq" id="faq"><div class="wrap ctr">
+  <div class="eng">Q&amp;A</div>
+  <h2 class="ttl">자주 묻는 질문</h2>
+  <div class="qa" style="text-align:left" id="qa"></div>
+</div></section>
+
+<section class="band" id="visit"><div class="wrap">
+  <div class="eng" style="color:var(--red)">VISIT</div>
+  <h2 class="ttl" id="shopName">칠곡본점 오시는 길</h2>
   <div class="shop">
-    <img id="shopImg" src="img/front.jpg" alt="매장 외관" loading="lazy">
+    <img id="shopImg" src="img/front_m.jpg" alt="매장 외관" loading="lazy">
     <div class="info">
       <dl>
         <dt>주소</dt><dd><span id="addr"></span><button class="copy" type="button" id="copyAddr">복사</button></dd>
@@ -196,56 +241,78 @@ footer a{color:var(--ink)}
         <dt>예약</dt><dd id="rsv"></dd>
       </dl>
       <div class="cta" data-cta></div>
-      <p class="other" id="other"></p>
+      <p class="other">가맹문의 · <a href="tel:1551-6617">1551-6617</a></p>
     </div>
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">
+<footer><div class="wrap">
   <div><a class="logo" href="#top"><b>덕산</b> <i>뒷고기</i></a><div>국내산 뒷고기·냉삼 전문점</div></div>
   <div>인스타그램 <a href="https://www.instagram.com/duksan_back_meat/">@duksan_back_meat</a><br>가맹문의 1551-6617</div>
 </div></footer>
 
 <audio id="bgm" src="bgm.mp3?v=2" loop preload="none"></audio>
+<a class="fab" id="fab" href="#menu">메뉴<br>보기</a>
 <nav class="dock" aria-label="바로 연결"><div class="cta" data-cta></div></nav>
 
 <script>
 {
 const B={
   chilgok:{name:"칠곡본점",addr:"대구 북구 동천로 128-12, 1층 102호",tel:"070-4900-2055",map:"https://naver.me/x1VvDU14",hours:"매일 오후 5시 ~ 새벽 2시",
-    rsv:"네이버 예약 (테이블·단체/회식)",rsvLabel:"네이버 예약",img:"img/front.jpg",screen:"img/inside.jpg",self:"img/selfbar.jpg"},
+    rsv:"네이버 예약 (테이블·단체/회식)",rsvLabel:"네이버 예약",img:"img/front_m.jpg",screen:"img/inside.jpg",self:"img/selfbar.jpg"},
   dongdaegu:{name:"동대구점",addr:"대구 동구 동대구로99길 10",tel:"053-939-2055",map:"https://naver.me/G7VY46xF",hours:"매일 오후 5시 ~ 밤 12시",
-    rsv:"전화 예약",rsvLabel:null,img:"img/d_front.jpg?v=2",screen:"img/d_inside.jpg?v=2",self:"img/d_self.jpg?v=2"}
+    rsv:"전화 예약",rsvLabel:null,img:"img/d_front_w.jpg?v=4",screen:"img/d_inside_w.jpg?v=4",self:"img/d_self_w.jpg?v=4"}
 };
 const SETS=[["덕산세트 1","뒷고기 2 + 소금갈매기살 2 + 셀프주먹밥 + 차돌된장찌개","45,000",1],
   ["덕산세트 2","냉삼 2 + 마늘간장갈매기살 2 + 잔치국수 + 차돌된장찌개","54,000"],
   ["덕산세트 3","냉삼 2 + 삼겹살 2 + 비빔국수 + 차돌된장찌개","55,000"]];
 const MAINS=[["dg","뒷고기 모듬","120g","6,900"],["mok","목덜미살","120g","8,900"],["sogal","소금갈매기살","120g","8,900"],
   ["maneul","마늘간장갈매기살","120g","9,900"],["samg","삼겹살","150g","9,900"],["naeng","냉삼","150g","9,600"],
-  ["makch","생막창","150g · 키위숙성","9,900"],["ddong","추억의 닭똥집","200g · 신메뉴","8,900",1],["yeom","염통구이","10개 · 신메뉴","7,900",1],
-  ["shrimp","블랙새우","7미 · 신메뉴","7,900",1]];
+  ["makch","생막창","150g · 키위숙성","9,900"],["ddong","추억의 닭똥집","200g","8,900",1],["yeom","염통구이","10개","7,900",1],
+  ["shrimp","블랙새우","7미","7,900",1]];
 const SIDES=[["비빔밥","5,000",0,"bibimbap"],["잔치국수","5,000",0,"janchi"],["비빔국수","5,000",0,"bibimguksu"],["물냉면","7,000",0,"naengmyeon"],
   ["셀프주먹밥","3,000",0,"jumeok"],["된장찌개","2,000",0,"doenjang"],["돼지김치찌개","13,000",0,"kimchi"],["차돌 된장찌개","13,000",0,"chadol"],
   ["산더미 홍합탕","13,000",1,"honghap"],["공기밥","1,000"]];
-const GAL={chilgok:["table","grill","hall","front","inside"],dongdaegu:["d_inside","d_front","d_self","table","grill"]};
+const GAL={chilgok:["table","grill","hall","front_m","inside"],dongdaegu:["table","grill","d_inside_w","d_front_w","d_self_w"]};
+const NUMS={chilgok:[["4년","칠곡본점","오픈 4년째"],["S등급","국내산 고기만","뒷고기·냉삼 전문점"],["2곳","대구 매장","칠곡본점 · 동대구점"],["새벽 2시","칠곡본점 영업","매일 오후 5시부터"]],
+  dongdaegu:[["S등급","국내산 고기만","뒷고기·냉삼 전문점"],["7가지","고기 메뉴","뒷고기 모듬부터 생막창까지"],["2곳","대구 매장","칠곡본점 · 동대구점"],["밤 12시","동대구점 영업","매일 오후 5시부터"]]};
+const BEER=Date.now()>=Date.parse("2026-12-17T00:00:00+09:00"); /* 한국시간 12/17 0시부터 자동 변경 */
+const QA={chilgok:[["예약 되나요?","네이버 예약으로 테이블·단체/회식 예약을 받습니다. 전화(070-4900-2055)로 물어보셔도 됩니다."],
+  ["영업시간은요?","매일 오후 5시부터 새벽 2시까지 합니다."],
+  ["생맥주 무한리필은 얼마예요?",BEER?"한맥 생맥주 무한리필 1인 6,900원입니다. 칠곡본점에서만 합니다.":"한맥 생맥주 무한리필 1인 6,900원입니다. 2026년 12월 17일부터 칠곡본점에서만 합니다."],
+  ["신메뉴는 뭐가 있어요?","추억의 닭똥집 8,900원, 염통구이 7,900원, 블랙새우 7,900원, 산더미 홍합탕 13,000원입니다. 칠곡본점에서만 드실 수 있습니다."],
+  ["처음 가면 뭘 시킬까요?","덕산세트 1번(45,000원)을 추천합니다. 뒷고기 2, 소금갈매기살 2에 셀프주먹밥과 차돌된장찌개가 같이 나옵니다."]],
+  dongdaegu:[["예약 되나요?","전화(053-939-2055)로 예약을 받습니다."],
+  ["영업시간은요?","매일 오후 5시부터 밤 12시까지 합니다."],
+  ["스포츠 중계 보면서 먹을 수 있어요?","네, 매장 대형 스크린으로 야구·축구 중계를 틀어 둡니다."],
+  ["처음 가면 뭘 시킬까요?","덕산세트 1번(45,000원)을 추천합니다. 뒷고기 2, 소금갈매기살 2에 셀프주먹밥과 차돌된장찌개가 같이 나옵니다."],
+  ["신메뉴·생맥주 무한리필도 있어요?",BEER?"신메뉴 4종과 생맥주 무한리필은 칠곡본점에서만 합니다.":"신메뉴 4종과 생맥주 무한리필(12월 17일부터)은 칠곡본점에서만 합니다."]]};
 const $=s=>document.querySelector(s);
-$("#sets").innerHTML=SETS.map(s=>`<div class="set${s[3]?" best":""}"><div><b>${s[0]}${s[3]?" · BEST":""}</b><span>${s[1]}</span></div><div class="won">${s[2]}원</div></div>`).join("");
-const mainsHTML=list=>list.map(m=>`<div class="item"><img src="img/m_${m[0]}.jpg?v=7" alt="${m[1]}" loading="lazy"><div class="t"><b>${m[1]}</b><small>${m[2]||"&nbsp;"}</small><span class="won">${m[3]}원</span></div></div>`).join("");
-const sidesHTML=list=>`<div class="grid sg">${list.filter(x=>x[3]).map(x=>`<div class="item"><img src="img/s_${x[3]}.jpg?v=7" alt="${x[0]}" loading="lazy"><div class="t"><b>${x[0]}</b>${x[2]?"<small>신메뉴</small>":""}<span class="won">${x[1]}원</span></div></div>`).join("")}</div><div class="sides">${list.filter(x=>!x[3]).map(x=>`<div><span>${x[0]}</span><span>${x[1]}원</span></div>`).join("")}</div>`;
+$("#sets").innerHTML=SETS.map(s=>`<div class="set${s[3]?" best":""}">${s[3]?'<span class="badge">BEST</span>':""}<b>${s[0]}</b><span>${s[1]}</span><div class="won">${s[2]}원</div></div>`).join("");
+const card=(img,n,sm,w,isNew)=>`<div class="item"><img src="${img}" alt="${n}" loading="lazy"><div class="t">${isNew?'<span class="new">신메뉴</span>':""}<b>${n}</b><small>${sm||"&nbsp;"}</small><span class="won">${w}원</span></div></div>`;
+
+/* hero slides */
+const sl=[...document.querySelectorAll(".hero .sl")];let cur=0,paused=matchMedia("(prefers-reduced-motion: reduce)").matches,timer;
+$("#dots").innerHTML=sl.map((_,i)=>`<button type="button" data-s="${i}" aria-label="${i+1}번 사진"></button>`).join("")+`<button type="button" class="pz" id="pz" aria-label="${paused?"재생":"멈춤"}">${paused?"▶":"Ⅱ"}</button>`;
+const show=i=>{cur=(i+sl.length)%sl.length;sl.forEach((x,j)=>x.classList.toggle("on",j===cur));document.querySelectorAll("[data-s]").forEach((d,j)=>d.setAttribute("aria-current",j===cur))};
+const run=()=>{clearInterval(timer);if(!paused)timer=setInterval(()=>show(cur+1),5000)};
+show(0);run();
 
 function setBranch(k,push){
   const b=B[k];if(!b)return;
   document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===k));
   document.querySelectorAll("[data-only]").forEach(x=>x.hidden=x.dataset.only!==k);
   const telH="tel:"+b.tel.replace(/-/g,"");
-  const third=b.rsvLabel?`<a class="btn main" href="${b.map}">${b.rsvLabel}<small>바로 예약</small></a>`:`<a class="btn main" href="${telH}">전화 예약<small>${b.tel}</small></a>`;
-  const html=b.rsvLabel?`<a class="btn" href="${telH}">전화<small>${b.tel}</small></a><a class="btn" href="${b.map}">길찾기<small>네이버 지도</small></a>${third}`
-    :`<a class="btn" href="#menu">메뉴<small>가격 보기</small></a><a class="btn" href="${b.map}">길찾기<small>네이버 지도</small></a>${third}`;
-  document.querySelectorAll("[data-cta]").forEach(x=>x.innerHTML=html);
+  document.querySelectorAll("[data-cta]").forEach(x=>x.innerHTML=`<a class="pill k" href="${telH}">전화 예약 <small>${b.tel}</small></a><a class="pill" href="${b.map}">${b.rsvLabel?"네이버 예약":"길찾기"}</a>`);
+  const f=$("#fab");if(b.rsvLabel){f.href=b.map;f.innerHTML="길찾기<br>지도"}else{f.href="#menu";f.innerHTML="메뉴<br>보기"}
   const ch=k==="chilgok";
-  $("#mains").innerHTML=mainsHTML(MAINS.filter(m=>ch||!m[4]));
-  $("#sides").innerHTML=sidesHTML(SIDES.filter(x=>ch||!x[2]));
-  $("#mainsT").textContent=ch?"고기 · 신메뉴 (칠곡본점)":"고기";
+  $("#mains").innerHTML=MAINS.filter(m=>ch||!m[4]).map(m=>card(`img/m_${m[0]}.jpg?v=7`,m[1],m[2],m[3],m[4])).join("");
+  const sd=SIDES.filter(x=>ch||!x[2]);
+  $("#sidesR").innerHTML=sd.filter(x=>x[3]).map(x=>card(`img/s_${x[3]}.jpg?v=7`,x[0],"",x[1],x[2])).join("");
+  $("#sides").innerHTML=sd.filter(x=>!x[3]).map(x=>`<div><span>${x[0]}</span><span>${x[1]}원</span></div>`).join("");
+  $("#mainsT").textContent=ch?"고기 · 신메뉴":"고기";
+  $("#nums").innerHTML=NUMS[k].map(n=>`<div class="num"><div class="bh">${n[0]}</div><b>${n[1]}</b><span>${n[2]}</span></div>`).join("");
+  $("#qa").innerHTML=QA[k].map((q,i)=>`<details${i?"":" open"}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
   $("#hours").textContent=b.hours;
   $("#shopName").textContent=b.name+" 오시는 길";
   $("#addr").textContent=b.addr;
@@ -254,17 +321,19 @@ function setBranch(k,push){
   $("#shopImg").src=b.img;
   document.querySelector('[data-img=screen]').src=b.screen;
   document.querySelector('[data-img=self]').src=b.self;
-  $("#gal").innerHTML=GAL[k].map(n=>`<img src="img/${n}.jpg?v=2" alt="덕산뒷고기 ${b.name} 사진" loading="lazy">`).join("");
-  const o=k==="chilgok"?"dongdaegu":"chilgok";
-  $("#other").innerHTML=`${B[o].name}도 있어요 · <button type="button" data-b="${o}">${B[o].name} 보기</button>`;
+  $("#gal").innerHTML=GAL[k].map(n=>`<img src="img/${n}.jpg?v=3" alt="덕산뒷고기 ${b.name} 사진" loading="lazy">`).join("");
+  const o=ch?"dongdaegu":"chilgok";
   document.title="덕산뒷고기 "+b.name;
   if(push){try{history.replaceState(null,"","#"+k)}catch(e){location.hash=k}}
 }
+const step=(el,d)=>el.scrollBy({left:d*el.clientWidth*.8,behavior:"smooth"});
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-b]");if(b){setBranch(b.dataset.b,true);if(b.closest(".other"))scrollTo({top:0,behavior:"smooth"});}
-  const g=e.target.closest("[data-g]");if(g){const el=$("#gal");el.scrollBy({left:+g.dataset.g*el.clientWidth*.8,behavior:"smooth"});}
+  const g=e.target.closest("[data-g]");if(g)step(document.getElementById(g.dataset.r),+g.dataset.g);
+  const s=e.target.closest("[data-s]");if(s){show(+s.dataset.s);run()}
+  if(e.target.closest("#pz")){paused=!paused;const p=$("#pz");p.textContent=paused?"▶":"Ⅱ";p.setAttribute("aria-label",paused?"재생":"멈춤");run()}
 });
-$("#gal").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();$("#gal").scrollBy({left:(e.key==="ArrowRight"?1:-1)*300,behavior:"smooth"})}});
+["mains","sidesR","gal"].forEach(id=>document.getElementById(id).addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();step(e.currentTarget,e.key==="ArrowRight"?1:-1)}}));
 $("#copyAddr").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#addr").textContent);e.target.textContent="복사됨"}catch(_){e.target.textContent="길게 눌러 복사"}});
 const start=()=>{const h=location.hash.slice(1);setBranch(B[h]?h:"chilgok",false)};
 addEventListener("hashchange",start);start();
