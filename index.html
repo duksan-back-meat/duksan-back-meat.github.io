@@ -93,7 +93,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .chip{border:1px solid var(--yel);color:var(--yel);border-radius:999px;padding:8px 14px;font-weight:700}
 /* marquee + numbers */
 .mq{overflow:hidden;white-space:nowrap;padding:34px 0 0}
-.mq span{display:inline-block;font-family:var(--hf);font-size:clamp(64px,14vw,150px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--red);animation:mq 28s linear infinite;padding-right:.4em}
+.mq span{display:inline-block;font-family:var(--hf);font-size:clamp(64px,14vw,150px);line-height:1;color:var(--red);animation:mq 28s linear infinite;padding-right:.4em}
+.mq.m3 span{color:#ece2dd}
 @keyframes mq{to{transform:translateX(-100%)}}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
 @media(min-width:860px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -251,7 +252,7 @@ dialog.fc .x{all:unset;cursor:pointer;position:absolute;right:14px;top:10px;font
   </div>
 </div></section>
 
-<div class="mq" aria-hidden="true"><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span></div>
+<div class="mq m3" aria-hidden="true"><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span></div>
 <section class="band" style="padding-top:30px" aria-label="숫자로 보는 덕산뒷고기"><div class="wrap">
   <h2 class="ttl" style="text-align:center">숫자로 보는 덕산뒷고기</h2>
   <div class="nums" id="nums"></div>
