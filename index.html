@@ -257,7 +257,7 @@ footer a{color:#fff}
 </div></section>
 
 <footer><div class="wrap">
-  <div><a class="logo" href="#top"><b>덕산</b> <i>뒷고기</i></a><div>국내산 뒷고기·냉삼 전문점</div></div>
+  <div><a class="logo" id="flogo" href="#top"><b>덕산</b> <i>뒷고기</i></a><div>국내산 뒷고기·냉삼 전문점</div></div>
   <div>인스타그램 <a href="https://www.instagram.com/duksan_back_meat/">@duksan_back_meat</a><br>가맹문의 1551-6617</div>
 </div></footer>
 
@@ -265,6 +265,7 @@ footer a{color:#fff}
 <a class="fab" id="fab" href="#menu">메뉴<br>보기</a>
 <nav class="dock" aria-label="바로 연결"><div class="cta" data-cta></div></nav>
 
+<script>window.DS_GC="duksanbackmeat"; /* GoatCounter 사이트 코드 — 사장님 가입 후 확정 */</script>
 <script>
 {
 const B={
@@ -347,6 +348,26 @@ document.addEventListener("click",e=>{
 $("#copyAddr").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#addr").textContent);e.target.textContent="복사됨"}catch(_){e.target.textContent="길게 눌러 복사"}});
 const start=()=>{const h=location.hash.slice(1);setBranch(B[h]?h:"chilgok",false)};
 addEventListener("hashchange",start);start();
+
+/* 방문자 집계 (GoatCounter, 쿠키·개인정보 없음). 지점 화면별로 /chilgok, /dongdaegu 로 셈 */
+const gcBranch=()=>{const h=location.hash.slice(1);return B[h]?h:"chilgok"};
+const gcSend=o=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count(o)}catch(e){}};
+window.goatcounter={no_onload:true};
+const gs=document.createElement("script");gs.async=true;gs.src="https://gc.zgo.at/count.js";
+gs.dataset.goatcounter="https://"+window.DS_GC+".goatcounter.com/count";
+gs.onload=()=>gcSend({path:"/"+gcBranch(),title:"덕산뒷고기 "+B[gcBranch()].name});
+document.head.appendChild(gs);
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href"),k=gcBranch();
+  if(h.startsWith("tel:")&&h!=="tel:1551-6617")gcSend({path:"call-"+k,title:B[k].name+" 전화 누름",event:true});
+  else if(/naver\.me|map\.naver|booking\.naver/.test(h))gcSend({path:"map-"+k,title:B[k].name+" 길찾기 누름",event:true});
+});
+/* 관리자 메뉴: 바닥글 로고를 빠르게 5번 누르거나 주소 끝에 #admin */
+let tapN=0,tapT=0;
+const admin=()=>{if(window.dsAdminOpen)return window.dsAdminOpen();const s=document.createElement("script");s.src="admin.js?v=1";document.body.appendChild(s)};
+$("#flogo").addEventListener("click",e=>{const n=Date.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5){e.preventDefault();tapN=0;admin()}});
+if(location.hash==="#admin")admin();
+addEventListener("hashchange",()=>{if(location.hash==="#admin")admin()});
 const au=$("#bgm"),sb=$("#snd");au.volume=0.35;
 let off=false;try{off=localStorage.getItem("dsBgmOff")==="1"}catch(e){}
 const ui=on=>{sb.setAttribute("aria-pressed",on);sb.querySelector("span").textContent=on?"음악 끄기":"음악 켜기";sb.setAttribute("aria-label",on?"배경음악 끄기":"배경음악 켜기")};
