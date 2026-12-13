@@ -385,12 +385,12 @@ document.addEventListener("click",e=>{
 ["mains","sidesR","gal"].forEach(id=>document.getElementById(id).addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();step(e.currentTarget,e.key==="ArrowRight"?1:-1)}}));
 $("#copyAddr").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#addr").textContent);e.target.textContent="복사됨"}catch(_){e.target.textContent="길게 눌러 복사"}});
 
-/* 몇 명이서 오세요? 계산기 — 1인 고기 2인분 기준 */
+/* 몇 명이서 오세요? 계산기 — 1인 고기 3인분 기준 */
 let pN=2,pM="set",pK="chilgok";
 const W=n=>n.toLocaleString("ko-KR");
 const SETP=[45000,54000,55000],SETD=["뒷고기 2 + 소금갈매기살 2 + 셀프주먹밥 + 차돌된장찌개","냉삼 2 + 마늘간장갈매기살 2 + 잔치국수 + 차돌된장찌개","냉삼 2 + 삼겹살 2 + 비빔국수 + 차돌된장찌개"];
 function calc(){
-  const L=[];const por=pN*2;
+  const L=[];const por=pN*3;
   if(pM==="dg"||pN<2){L.push(["뒷고기 모듬 "+por+"인분","120g × "+por+" (뽈살·목덜미살·갈매기살)",6900*por])}
   else{
     const sets=Math.floor(por/4),rest=por%4,cnt=[0,0,0];
@@ -407,7 +407,7 @@ function calc(){
   $("#pN").innerHTML=pN+"<small>명</small>";
   $("#pMinus").disabled=pN<=1;$("#pPlus").disabled=pN>=10;
   const b=B[pK];
-  $("#calcNote").innerHTML="한 사람당 고기 2인분으로 계산했습니다. 모자라면 매장에서 더 시키시면 됩니다. 가격은 매장 사정에 따라 바뀔 수 있습니다."+(pN>=10?` 10명 넘는 단체는 <a href="tel:${b.tel.replace(/-/g,"")}">${b.tel}</a>로 전화 주세요.`:"");
+  $("#calcNote").innerHTML="한 사람당 고기 3인분으로 계산했습니다. 모자라면 매장에서 더 시키시면 됩니다. 가격은 매장 사정에 따라 바뀔 수 있습니다."+(pN>=10?` 10명 넘는 단체는 <a href="tel:${b.tel.replace(/-/g,"")}">${b.tel}</a>로 전화 주세요.`:"");
 }
 $("#beerTxt").textContent="생맥주 무한리필 추가 (1인 6,900원"+(BEER?")":", 12월 17일부터)");
 $("#pMinus").addEventListener("click",()=>{if(pN>1){pN--;calc()}});
