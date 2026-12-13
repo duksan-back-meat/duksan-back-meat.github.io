@@ -269,7 +269,7 @@ footer a{color:#fff}
 {
 const B={
   chilgok:{name:"칠곡본점",addr:"대구 북구 동천로 128-12, 1층 102호",tel:"070-4900-2055",map:"https://naver.me/x1VvDU14",hours:"매일 오후 5시 ~ 새벽 2시",
-    rsv:"네이버 예약 (테이블·단체/회식)",rsvLabel:"네이버 예약",img:"img/front_m.jpg",screen:"img/inside.jpg",self:"img/selfbar.jpg"},
+    rsv:"전화 예약",rsvLabel:null,img:"img/front_m.jpg",screen:"img/inside.jpg",self:"img/selfbar.jpg"},
   dongdaegu:{name:"동대구점",addr:"대구 동구 동대구로99길 10",tel:"053-939-2055",map:"https://naver.me/G7VY46xF",hours:"매일 오후 5시 ~ 밤 12시",
     rsv:"전화 예약",rsvLabel:null,img:"img/d_front_w.jpg?v=4",screen:"img/d_inside_w.jpg?v=4",self:"img/d_self_w.jpg?v=4"}
 };
@@ -287,7 +287,7 @@ const GAL={chilgok:["table","grill","hall","front_m","inside"],dongdaegu:["table
 const NUMS={chilgok:[["4년","칠곡본점","오픈 4년째"],["S등급","국내산 고기만","뒷고기·냉삼 전문점"],["2곳","대구 매장","칠곡본점 · 동대구점"],["새벽 2시","칠곡본점 영업","매일 오후 5시부터"]],
   dongdaegu:[["S등급","국내산 고기만","뒷고기·냉삼 전문점"],["7가지","고기 메뉴","뒷고기 모듬부터 생막창까지"],["2곳","대구 매장","칠곡본점 · 동대구점"],["밤 12시","동대구점 영업","매일 오후 5시부터"]]};
 const BEER=Date.now()>=Date.parse("2026-12-17T00:00:00+09:00"); /* 한국시간 12/17 0시부터 자동 변경 */
-const QA={chilgok:[["예약 되나요?","네이버 예약으로 테이블·단체/회식 예약을 받습니다. 전화(070-4900-2055)로 물어보셔도 됩니다."],
+const QA={chilgok:[["예약 되나요?","전화(070-4900-2055)로 예약을 받습니다."],
   ["영업시간은요?","매일 오후 5시부터 새벽 2시까지 합니다."],
   ["생맥주 무한리필은 얼마예요?",BEER?"한맥 생맥주 무한리필 1인 6,900원입니다. 칠곡본점에서만 합니다.":"한맥 생맥주 무한리필 1인 6,900원입니다. 2026년 12월 17일부터 칠곡본점에서만 합니다."],
   ["신메뉴는 뭐가 있어요?","추억의 닭똥집 8,900원, 염통구이 7,900원, 블랙새우 7,900원, 산더미 홍합탕 13,000원입니다. 칠곡본점에서만 드실 수 있습니다."],
