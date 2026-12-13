@@ -5,15 +5,9 @@
 const GC=window.DS_GC;                       /* GoatCounter 사이트 코드 (index.html에서 정함) */
 const HASH="9aba1f16a04a8a2f114ff5947873dd0715272fa60c359f566a0bcf71ac83668d";
 const KEY="dsAdminOk";
-const ROWS=[
-  ["전체 방문","TOTAL"],
-  ["칠곡본점 화면","/chilgok"],
-  ["동대구점 화면","/dongdaegu"],
-  ["칠곡 전화 누름","call-chilgok"],
-  ["칠곡 길찾기 누름","map-chilgok"],
-  ["동대구 전화 누름","call-dongdaegu"],
-  ["동대구 길찾기 누름","map-dongdaegu"]
-];
+const BR={chilgok:"칠곡본점",dongdaegu:"동대구점"};
+const br=()=>BR[window.dsBranch]?window.dsBranch:"chilgok";   /* 지금 보고 있는 지점 화면 */
+const rows=k=>[["홈페이지 방문","/"+k],["전화 누름","call-"+k],["길찾기 누름","map-"+k]];
 const PER=[["오늘","today"],["7일","week"],["30일","month"],["전체",""]];
 
 const css=`
@@ -74,11 +68,11 @@ async function count(path){
 
 function panel(){
   let skip=false;try{skip=localStorage.getItem("skipgc")==="t"}catch(e){}
-  root.innerHTML=`<div class="bx"><button class="x" type="button" aria-label="닫기">✕</button><h2>방문자 집계</h2>
-  <p class="s">홈페이지를 연 손님 수와 버튼 누른 횟수입니다.</p>
+  root.innerHTML=`<div class="bx"><button class="x" type="button" aria-label="닫기">✕</button><h2>${BR[br()]} 방문자 집계</h2>
+  <p class="s">${BR[br()]} 화면을 연 손님 수와 버튼 누른 횟수입니다.</p>
   <div class="tabs">${PER.map(p=>`<button type="button" data-p="${p[1]}" aria-pressed="${p[1]===period}">${p[0]}</button>`).join("")}</div>
-  <table><tbody>${ROWS.map((r,i)=>`<tr${i?"":' class="big"'}><td>${r[0]}</td><td class="n" data-c="${r[1]}">…</td></tr>`).join("")}</tbody></table>
-  <a class="btn" href="https://${GC}.goatcounter.com/" target="_blank" rel="noopener">자세히 보기 (어디서 들어왔는지 · 시간대)</a>
+  <table><tbody>${rows(br()).map((r,i)=>`<tr${i?"":' class="big"'}><td>${r[0]}</td><td class="n" data-c="${r[1]}">…</td></tr>`).join("")}</tbody></table>
+  <a class="btn" href="https://${GC}.goatcounter.com/?filter=${encodeURIComponent("/"+br())}" target="_blank" rel="noopener">자세히 보기 (어디서 들어왔는지 · 시간대)</a>
   <button class="btn g" type="button" id="admSkip">${skip?"이 휴대폰 다시 집계에 넣기":"이 휴대폰은 집계에서 빼기"}</button>
   <p class="note">· 숫자는 최대 4시간 늦게 바뀝니다.<br>· "자세히 보기"는 GoatCounter에 사장님 이메일로 로그인해야 보입니다. 메타 광고·인스타·네이버 중 어디서 왔는지는 거기 "Referrers(유입)"에 나옵니다.<br>· 손님 이름·전화번호 같은 개인정보는 모으지 않습니다.</p></div>`;
   root.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{period=b.dataset.p;panel()}));
