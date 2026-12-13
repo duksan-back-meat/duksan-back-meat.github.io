@@ -18,21 +18,23 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Restaurant", "name": "덕산뒷고기 칠곡본점", "servesCuisine": "한식 고기구이", "telephone": "070-4900-2055", "url": "https://duksan-back-meat.github.io/#chilgok", "image": "https://duksan-back-meat.github.io/img/hero4.jpg", "address": {"@type": "PostalAddress", "streetAddress": "동천로 128-12, 1층 102호", "addressLocality": "북구", "addressRegion": "대구광역시", "addressCountry": "KR"}, "openingHours": "Mo-Su 17:00-02:00"}, {"@context": "https://schema.org", "@type": "Restaurant", "name": "덕산뒷고기 동대구점", "servesCuisine": "한식 고기구이", "telephone": "053-939-2055", "url": "https://duksan-back-meat.github.io/#dongdaegu", "image": "https://duksan-back-meat.github.io/img/hero4.jpg", "address": {"@type": "PostalAddress", "streetAddress": "동대구로99길 10", "addressLocality": "동구", "addressRegion": "대구광역시", "addressCountry": "KR"}, "openingHours": "Mo-Su 17:00-24:00"}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{color-scheme:light;--red:#d71920;--red2:#a80f15;--blk:#151313;--yel:#ffc629;--ink:#1c1817;--mut:#6d6461;--bg:#fff;--soft:#f6f2ef;--line:#e7dfda;--green:#1f9a44}
+:root{color-scheme:light;--hf:"Noto Serif KR","Nanum Myeongjo",serif;--bf:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;--hw:700;--red:#d71920;--red2:#a80f15;--blk:#151313;--yel:#ffc629;--ink:#1c1817;--mut:#6d6461;--bg:#fff;--soft:#f6f2ef;--line:#e7dfda;--green:#1f9a44}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.65 var(--bf);overflow-x:clip;padding-bottom:96px}
 a{color:inherit}img{display:block;max-width:100%}
-h1,h2,h3,.bh{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1,h2,h3,.bh{font-family:var(--hf);font-weight:var(--hw);letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
 .band{padding:clamp(56px,9vw,110px) 0}
-.eng{font-family:"Black Han Sans",sans-serif;font-size:clamp(20px,4vw,28px);color:var(--yel);letter-spacing:.5px}
+.eng{font-family:var(--hf);font-size:clamp(20px,4vw,28px);color:var(--yel);letter-spacing:.5px}
 .ttl{font-size:clamp(32px,7vw,52px);margin-top:6px}
 .ctr{text-align:center}
-.logo{font-family:"Black Han Sans",sans-serif;font-size:24px;text-decoration:none;white-space:nowrap}
-.logo b{font-weight:400;color:var(--green)}.logo i{font-style:normal;color:var(--red)}
+.logo{font-family:var(--hf);font-size:24px;text-decoration:none;white-space:nowrap}
+.logo{font-weight:var(--hw);letter-spacing:-.02em}.eng,.won,.bh,.mq span,.ev .yr,.ev .big,summary::before{font-weight:var(--hw)}
+.logo b{font-weight:inherit;color:var(--green)}.logo i{font-style:normal;color:var(--red)}
 /* top */
 .top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
@@ -82,16 +84,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .event{background:var(--blk);color:#fff}
 .ev{display:grid;gap:26px;align-items:center}
 @media(min-width:860px){.ev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.ev .yr{font-family:"Black Han Sans";font-size:clamp(110px,28vw,230px);line-height:.9;color:var(--yel)}
+.ev .yr{font-family:var(--hf);font-size:clamp(110px,28vw,230px);line-height:.9;color:var(--yel)}
 .ev .k{font-weight:900;font-size:20px}
-.ev .big{font-family:"Black Han Sans";font-size:clamp(64px,16vw,120px);line-height:1;color:#fff}
+.ev .big{font-family:var(--hf);font-size:clamp(64px,16vw,120px);line-height:1;color:#fff}
 .ev .big em{font-style:normal;color:var(--yel)}
 .ev p{color:#d8cfcc;margin:10px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{border:1px solid var(--yel);color:var(--yel);border-radius:999px;padding:8px 14px;font-weight:700}
 /* marquee + numbers */
 .mq{overflow:hidden;white-space:nowrap;padding:34px 0 0}
-.mq span{display:inline-block;font-family:"Black Han Sans";font-size:clamp(64px,14vw,150px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--red);animation:mq 28s linear infinite;padding-right:.4em}
+.mq span{display:inline-block;font-family:var(--hf);font-size:clamp(64px,14vw,150px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--red);animation:mq 28s linear infinite;padding-right:.4em}
 @keyframes mq{to{transform:translateX(-100%)}}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
 @media(min-width:860px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -107,7 +109,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .set.best{border-color:var(--red)}
 .set .badge{align-self:flex-start;background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}
 .set b{font-size:20px}.set span{color:var(--mut);font-size:15px}
-.won{font-family:"Black Han Sans";color:var(--red);font-size:26px;white-space:nowrap}
+.won{font-family:var(--hf);color:var(--red);font-size:26px;white-space:nowrap}
 .sub{font-size:26px;margin:46px 0 0}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 8px;scrollbar-width:thin}
 .item{flex:none;width:min(62vw,240px);scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
@@ -131,7 +133,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 details{background:#221f1e;border-radius:16px}
 summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:700;font-size:17px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"Q.";color:var(--yel);font-family:"Black Han Sans";margin-right:8px}
+summary::before{content:"Q.";color:var(--yel);font-family:var(--hf);margin-right:8px}
 summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--yel)}
 details[open] summary::after{content:"−"}
 details p{margin:0;padding:0 20px 18px;color:#d8cfcc}
@@ -172,6 +174,45 @@ footer a{color:#fff}
 @media(min-width:700px){.rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1000px){.rail{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .menu .nav{display:none}
+
+/* ===== 부드러운 움직임 (12/13 영상 참고) ===== */
+.top{transition:box-shadow .3s ease}
+.top.sh{box-shadow:0 4px 18px rgba(0,0,0,.08)}
+/* 내리면서 살짝 떠오르기 */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* 첫 화면 영상 */
+.hero video.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.hero.hasv .dots{display:none}
+.hero .in{z-index:3}.hero::after{z-index:2}
+.hero .in>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .in>*:nth-child(2){animation-delay:.15s}.hero .in>*:nth-child(3){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.scrl{position:absolute;z-index:3;left:50%;bottom:26px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.8);border-radius:14px}
+.scrl::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.8s ease-in-out infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.hero:not(.hasv) .scrl{display:none}
+/* 휴대폰: 카드가 위로 겹치며 넘어가기 */
+@media(max-width:899px){
+ .why .cards{display:block;margin-top:30px}
+ .why .card{position:sticky;top:calc(76px + var(--i)*14px);min-height:min(62vh,420px);margin-bottom:22px;box-shadow:0 -10px 30px rgba(0,0,0,.28);transform-origin:center top;transition:transform .2s linear,filter .2s linear}
+ .why .card:last-child{margin-bottom:0}
+}
+.card img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.card:hover img,.item:hover img{transform:scale(1.05)}.item img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.item{overflow:hidden}}
+.pill,.nav button,.seg button{transition:transform .15s ease,background-color .2s ease}
+.pill:active,.nav button:active{transform:scale(.96)}
+/* 가맹문의 창 */
+.ask{all:unset;cursor:pointer;color:var(--red);font-weight:700;text-decoration:underline}
+footer .ask{color:#fff}
+dialog.fc{border:0;border-radius:24px;padding:28px 24px 22px;width:min(92vw,400px);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.fc::backdrop{background:rgba(15,10,10,.55);backdrop-filter:blur(3px)}
+dialog.fc[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+dialog.fc h3{font-size:28px}dialog.fc p{margin:10px 0 18px;color:var(--mut)}
+dialog.fc .pill{background:var(--red)}
+dialog.fc .x{all:unset;cursor:pointer;position:absolute;right:14px;top:10px;font-size:28px;color:var(--mut);padding:4px 8px}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .in>*{animation:none}.why .card{position:relative;top:auto}.scrl::after{animation:none}dialog.fc[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -195,6 +236,7 @@ footer a{color:#fff}
     
   </div>
   <div class="dots" id="dots"></div>
+  <span class="scrl" aria-hidden="true"></span>
 </section>
 
 <section class="band why" id="why"><div class="wrap ctr">
@@ -251,20 +293,27 @@ footer a{color:#fff}
         <dt>예약</dt><dd id="rsv"></dd>
       </dl>
       <div class="cta" data-cta></div>
-      <p class="other">가맹문의 · <a href="tel:1551-6617">1551-6617</a></p>
+      <p class="other"><button type="button" class="ask" data-fc>가맹문의 · 1551-6617</button></p>
     </div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <div><a class="logo" id="flogo" href="#top"><b>덕산</b> <i>뒷고기</i></a><div>국내산 뒷고기·냉삼 전문점</div></div>
-  <div>인스타그램 <a href="https://www.instagram.com/duksan_back_meat/">@duksan_back_meat</a><br>가맹문의 1551-6617<br><a href="#admin" id="admLink" style="color:#7d7471;font-size:13px;text-decoration:none">관리자</a></div>
+  <div>인스타그램 <a href="https://www.instagram.com/duksan_back_meat/">@duksan_back_meat</a><br><button type="button" class="ask" data-fc>가맹문의 1551-6617</button><br><a href="#admin" id="admLink" style="color:#7d7471;font-size:13px;text-decoration:none">관리자</a></div>
 </div></footer>
 
+<dialog class="fc" id="fc" aria-labelledby="fcT">
+  <button type="button" class="x" data-fcx aria-label="닫기">×</button>
+  <h3 id="fcT">가맹문의</h3>
+  <p>덕산뒷고기 가맹 상담은 전화로 받습니다.</p>
+  <a class="pill" href="tel:15516617">전화 걸기 <small>1551-6617</small></a>
+</dialog>
 <audio id="bgm" src="bgm.mp3?v=3" loop preload="none"></audio>
 <a class="fab" id="fab" href="#menu">메뉴<br>보기</a>
 <nav class="dock" aria-label="바로 연결"><div class="cta" data-cta></div></nav>
 
+<script>window.DS_HERO={src:"img/hero_A.mp4",poster:"img/hero_A.jpg"};</script>
 <script>window.DS_GC="duksanbackmeat"; /* GoatCounter 사이트 코드 — 사장님 가입 후 확정 */</script>
 <script>
 {
@@ -349,6 +398,40 @@ $("#copyAddr").addEventListener("click",async e=>{try{await navigator.clipboard.
 const start=()=>{const h=location.hash.slice(1);setBranch(B[h]?h:"chilgok",false)};
 addEventListener("hashchange",start);start();
 
+
+/* ===== 부드러운 움직임 ===== */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 첫 화면 영상: hero.mp4 가 있으면 사진 대신 영상 */
+const HV=window.DS_HERO;
+if(HV&&!RM){const hero=$(".hero"),v=document.createElement("video");
+  Object.assign(v,{muted:true,loop:true,playsInline:true,autoplay:true,preload:"auto",poster:HV.poster||""});v.className="hv";v.setAttribute("aria-hidden","true");v.setAttribute("muted","");v.setAttribute("playsinline","");
+  v.src=HV.src;hero.insertBefore(v,hero.firstChild);
+  v.addEventListener("playing",()=>{hero.classList.add("hasv");clearInterval(timer)},{once:true});
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause())).observe(hero);}
+/* 위 메뉴줄 그림자 */
+const topEl=$(".top");addEventListener("scroll",()=>topEl.classList.toggle("sh",scrollY>10),{passive:true});
+/* 카드 겹침 순서 */
+document.querySelectorAll(".why .card").forEach((c,i)=>c.style.setProperty("--i",i));
+/* 휴대폰: 뒤 카드에 덮일수록 앞 카드 살짝 작아지고 어두워짐 */
+const wc=[...document.querySelectorAll(".why .card")];
+const stackFx=()=>{if(RM||innerWidth>=900){wc.forEach(c=>{c.style.transform="";c.style.filter=""});return}
+  wc.forEach((c,i)=>{const n=wc[i+1];if(!n){c.style.transform="";c.style.filter="";return}
+    const r=c.getBoundingClientRect(),nr=n.getBoundingClientRect();const k=Math.min(1,Math.max(0,1-(nr.top-r.top)/r.height));
+    c.style.transform=`scale(${1-k*.06})`;c.style.filter=`brightness(${1-k*.35})`})};
+addEventListener("scroll",()=>requestAnimationFrame(stackFx),{passive:true});addEventListener("resize",stackFx);
+/* 내리면서 떠오르기 */
+const RV=".band .eng,.band .ttl,.set,.item,.num,.sides,.gal,details,.shop>*,.sub,.note,.mq";
+const io=RM?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+const markRv=()=>{if(RM)return;document.querySelectorAll(RV).forEach(el=>{if(el.closest(".why .cards")||el.dataset.rv)return;el.dataset.rv=1;
+  const sib=[...el.parentElement.children].filter(x=>x.matches(RV));const j=sib.indexOf(el);el.style.setProperty("--d",(Math.min(j,5)*0.08)+"s");el.classList.add("rv");io.observe(el)})};
+markRv();
+/* 지점 바꾸면 새로 그린 칸도 떠오르게 */
+const _sb=setBranch;setBranch=function(){_sb.apply(this,arguments);markRv()};
+/* 가맹문의 창 */
+const fc=$("#fc");
+document.addEventListener("click",e=>{if(e.target.closest("[data-fc]")){e.preventDefault();fc.showModal?fc.showModal():location.href="tel:15516617"}
+  if(e.target.closest("[data-fcx]")||e.target===fc)fc.close()});
+
 /* 방문자 집계 (GoatCounter, 쿠키·개인정보 없음). 지점 화면별로 /chilgok, /dongdaegu 로 셈 */
 const gcBranch=()=>{const h=location.hash.slice(1);return B[h]?h:"chilgok"};
 const gcSend=o=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count(o)}catch(e){}};
@@ -359,7 +442,7 @@ gs.onload=()=>gcSend({path:"/"+gcBranch(),title:"덕산뒷고기 "+B[gcBranch()]
 document.head.appendChild(gs);
 document.addEventListener("click",e=>{
   const a=e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href"),k=gcBranch();
-  if(h.startsWith("tel:")&&h!=="tel:1551-6617")gcSend({path:"call-"+k,title:B[k].name+" 전화 누름",event:true});
+  if(h.startsWith("tel:")&&!/1551-?6617/.test(h))gcSend({path:"call-"+k,title:B[k].name+" 전화 누름",event:true});
   else if(/naver\.me|map\.naver|booking\.naver/.test(h))gcSend({path:"map-"+k,title:B[k].name+" 길찾기 누름",event:true});
 });
 /* 관리자 메뉴: 바닥글 로고를 빠르게 5번 누르거나 주소 끝에 #admin */
