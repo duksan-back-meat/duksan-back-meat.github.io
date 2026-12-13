@@ -258,7 +258,7 @@ footer a{color:#fff}
 
 <footer><div class="wrap">
   <div><a class="logo" id="flogo" href="#top"><b>덕산</b> <i>뒷고기</i></a><div>국내산 뒷고기·냉삼 전문점</div></div>
-  <div>인스타그램 <a href="https://www.instagram.com/duksan_back_meat/">@duksan_back_meat</a><br>가맹문의 1551-6617</div>
+  <div>인스타그램 <a href="https://www.instagram.com/duksan_back_meat/">@duksan_back_meat</a><br>가맹문의 1551-6617<br><a href="#admin" id="admLink" style="color:#7d7471;font-size:13px;text-decoration:none">관리자</a></div>
 </div></footer>
 
 <audio id="bgm" src="bgm.mp3?v=3" loop preload="none"></audio>
@@ -367,6 +367,7 @@ let tapN=0,tapT=0;
 const admin=()=>{if(window.dsAdminOpen)return window.dsAdminOpen();const s=document.createElement("script");s.src="admin.js?v=1";document.body.appendChild(s)};
 $("#flogo").addEventListener("click",e=>{const n=Date.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5){e.preventDefault();tapN=0;admin()}});
 if(location.hash==="#admin")admin();
+$("#admLink").addEventListener("click",e=>{e.preventDefault();admin()});
 addEventListener("hashchange",()=>{if(location.hash==="#admin")admin()});
 const au=$("#bgm"),sb=$("#snd");au.volume=0.35;
 let off=false;try{off=localStorage.getItem("dsBgmOff")==="1"}catch(e){}
