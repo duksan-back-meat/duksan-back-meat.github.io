@@ -18,21 +18,22 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Restaurant", "name": "덕산뒷고기 칠곡본점", "servesCuisine": "한식 고기구이", "telephone": "070-4900-2055", "url": "https://duksan-back-meat.github.io/#chilgok", "image": "https://duksan-back-meat.github.io/img/hero4.jpg", "address": {"@type": "PostalAddress", "streetAddress": "동천로 128-12, 1층 102호", "addressLocality": "북구", "addressRegion": "대구광역시", "addressCountry": "KR"}, "openingHours": "Mo-Su 17:00-02:00"}, {"@context": "https://schema.org", "@type": "Restaurant", "name": "덕산뒷고기 동대구점", "servesCuisine": "한식 고기구이", "telephone": "053-939-2055", "url": "https://duksan-back-meat.github.io/#dongdaegu", "image": "https://duksan-back-meat.github.io/img/hero4.jpg", "address": {"@type": "PostalAddress", "streetAddress": "동대구로99길 10", "addressLocality": "동구", "addressRegion": "대구광역시", "addressCountry": "KR"}, "openingHours": "Mo-Su 17:00-24:00"}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light;--red:#d71920;--red2:#a80f15;--blk:#151313;--yel:#ffc629;--ink:#1c1817;--mut:#6d6461;--bg:#fff;--soft:#f6f2ef;--line:#e7dfda;--green:#1f9a44}
+:root{color-scheme:light;--hf:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;--bf:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;--hw:800;--red:#d71920;--red2:#a80f15;--blk:#151313;--yel:#ffc629;--ink:#1c1817;--mut:#6d6461;--bg:#fff;--soft:#f6f2ef;--line:#e7dfda;--green:#1f9a44}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.65 var(--bf);overflow-x:clip;padding-bottom:96px}
 a{color:inherit}img{display:block;max-width:100%}
-h1,h2,h3,.bh{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1,h2,h3,.bh{font-family:var(--hf);font-weight:var(--hw);letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
 .band{padding:clamp(56px,9vw,110px) 0}
-.eng{font-family:"Black Han Sans",sans-serif;font-size:clamp(20px,4vw,28px);color:var(--yel);letter-spacing:.5px}
+.eng{font-family:var(--hf);font-size:clamp(20px,4vw,28px);color:var(--yel);letter-spacing:.5px}
 .ttl{font-size:clamp(32px,7vw,52px);margin-top:6px}
 .ctr{text-align:center}
-.logo{font-family:"Black Han Sans",sans-serif;font-size:24px;text-decoration:none;white-space:nowrap}
-.logo b{font-weight:400;color:var(--green)}.logo i{font-style:normal;color:var(--red)}
+.logo{font-family:var(--hf);font-size:24px;text-decoration:none;white-space:nowrap}
+.logo{font-weight:var(--hw);letter-spacing:-.02em}.eng,.won,.bh,.mq span,.ev .yr,.ev .big,summary::before{font-weight:var(--hw)}
+.logo b{font-weight:inherit;color:var(--green)}.logo i{font-style:normal;color:var(--red)}
 /* top */
 .top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
@@ -82,16 +83,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .event{background:var(--blk);color:#fff}
 .ev{display:grid;gap:26px;align-items:center}
 @media(min-width:860px){.ev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.ev .yr{font-family:"Black Han Sans";font-size:clamp(110px,28vw,230px);line-height:.9;color:var(--yel)}
+.ev .yr{font-family:var(--hf);font-size:clamp(110px,28vw,230px);line-height:.9;color:var(--yel)}
 .ev .k{font-weight:900;font-size:20px}
-.ev .big{font-family:"Black Han Sans";font-size:clamp(64px,16vw,120px);line-height:1;color:#fff}
+.ev .big{font-family:var(--hf);font-size:clamp(64px,16vw,120px);line-height:1;color:#fff}
 .ev .big em{font-style:normal;color:var(--yel)}
 .ev p{color:#d8cfcc;margin:10px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{border:1px solid var(--yel);color:var(--yel);border-radius:999px;padding:8px 14px;font-weight:700}
 /* marquee + numbers */
 .mq{overflow:hidden;white-space:nowrap;padding:34px 0 0}
-.mq span{display:inline-block;font-family:"Black Han Sans";font-size:clamp(64px,14vw,150px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--red);animation:mq 28s linear infinite;padding-right:.4em}
+.mq span{display:inline-block;font-family:var(--hf);font-size:clamp(64px,14vw,150px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--red);animation:mq 28s linear infinite;padding-right:.4em}
 @keyframes mq{to{transform:translateX(-100%)}}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
 @media(min-width:860px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -107,7 +108,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .set.best{border-color:var(--red)}
 .set .badge{align-self:flex-start;background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}
 .set b{font-size:20px}.set span{color:var(--mut);font-size:15px}
-.won{font-family:"Black Han Sans";color:var(--red);font-size:26px;white-space:nowrap}
+.won{font-family:var(--hf);color:var(--red);font-size:26px;white-space:nowrap}
 .sub{font-size:26px;margin:46px 0 0}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 8px;scrollbar-width:thin}
 .item{flex:none;width:min(62vw,240px);scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
@@ -131,7 +132,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 details{background:#221f1e;border-radius:16px}
 summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:700;font-size:17px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"Q.";color:var(--yel);font-family:"Black Han Sans";margin-right:8px}
+summary::before{content:"Q.";color:var(--yel);font-family:var(--hf);margin-right:8px}
 summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--yel)}
 details[open] summary::after{content:"−"}
 details p{margin:0;padding:0 20px 18px;color:#d8cfcc}
@@ -311,6 +312,7 @@ dialog.fc .x{all:unset;cursor:pointer;position:absolute;right:14px;top:10px;font
 <a class="fab" id="fab" href="#menu">메뉴<br>보기</a>
 <nav class="dock" aria-label="바로 연결"><div class="cta" data-cta></div></nav>
 
+<script>window.DS_HERO={src:"img/hero_A.mp4",poster:"img/hero_A.jpg"};</script>
 <script>window.DS_GC="duksanbackmeat"; /* GoatCounter 사이트 코드 — 사장님 가입 후 확정 */</script>
 <script>
 {
