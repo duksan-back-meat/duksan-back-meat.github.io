@@ -327,6 +327,7 @@ footer{background:var(--dk);color:color-mix(in srgb,var(--dkt) 60%,transparent)}
 .fab{background:var(--ac2);color:var(--dk)}
 dialog.fc .pill{background:var(--ac);color:var(--acT)}
 @media(prefers-reduced-motion:reduce){body{transition:none}.hx>*{animation:none}.bleed img{transform:none!important}}
+.vbox{max-width:360px;margin:26px auto 0;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.28)}.vbox video{display:block;width:100%;aspect-ratio:9/16;background:#000}
 </style>
 </head>
 <body>
@@ -367,6 +368,12 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
     <div class="card"><img data-img="screen" src="img/inside.jpg" alt="" loading="lazy"><div><h3>대형 스크린 스포츠 중계</h3><p>야구·축구 보면서 한잔. 단체·회식 자리도 넉넉합니다.</p></div></div>
     <div class="card"><img data-img="self" src="img/selfbar.jpg" alt="" loading="lazy"><div><h3>셀프바 무한 이용</h3><p>쌈채소, 반찬, 소스는 셀프바에서 마음껏 가져다 드세요.</p></div></div>
   </div>
+</div></section>
+
+<section class="band shorts" id="shorts"><div class="wrap ctr">
+  <div class="eng">SHORTS</div>
+  <h2 class="ttl">퇴근길 김대리</h2>
+  <div class="vbox"><video id="shortV" src="video/kimdaeri.mp4" poster="video/kimdaeri.jpg" controls playsinline preload="none"></video></div>
 </div></section>
 
 <div class="mq m3" aria-hidden="true"><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span></div>
@@ -587,6 +594,7 @@ sb.addEventListener("click",e=>{e.stopPropagation();if(au.paused){off=false;try{
 const first=()=>{removeEventListener("pointerdown",first);removeEventListener("keydown",first);if(!off&&au.paused)play()};
 addEventListener("pointerdown",first);addEventListener("keydown",first);
 if(!off)play();
+const sv=$("#shortV");if(sv){sv.addEventListener("play",()=>{if(!au.paused){au.pause();ui(false);sv.dataset.bgm="1"}});sv.addEventListener("pause",()=>{if(sv.dataset.bgm&&!off){sv.dataset.bgm="";play()}})}
 }
 </script>
 </body>
