@@ -327,7 +327,7 @@ footer{background:var(--dk);color:color-mix(in srgb,var(--dkt) 60%,transparent)}
 .fab{background:var(--ac2);color:var(--dk)}
 dialog.fc .pill{background:var(--ac);color:var(--acT)}
 @media(prefers-reduced-motion:reduce){body{transition:none}.hx>*{animation:none}.bleed img{transform:none!important}}
-.vbox{max-width:360px;margin:26px auto 0;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.28)}.vbox video{display:block;width:100%;aspect-ratio:9/16;background:#000}
+.vrail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 2px 8px;scrollbar-width:thin}.vrail.one{justify-content:center}.vc{flex:0 0 min(76%,300px);margin:0;scroll-snap-align:center}.vc[hidden]{display:none}.vbox{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 12px 32px rgba(0,0,0,.25)}.vbox video{display:block;width:100%;aspect-ratio:9/16;background:#000}.vc figcaption{margin-top:10px;text-align:center;font-weight:700;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -370,10 +370,20 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
   </div>
 </div></section>
 
-<section class="band shorts" id="shorts"><div class="wrap ctr">
+<section class="band shorts" id="shorts"><div class="wrap">
   <div class="eng">SHORTS</div>
-  <h2 class="ttl">퇴근길 김대리</h2>
-  <div class="vbox"><video id="shortV" src="video/kimdaeri.mp4" poster="video/kimdaeri.jpg" controls playsinline preload="none"></video></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><h2 class="ttl">덕산뒷고기 영상</h2><div class="nav"><button type="button" data-r="vrail" data-g="-1" aria-label="이전 영상">‹</button><button type="button" data-r="vrail" data-g="1" aria-label="다음 영상">›</button></div></div>
+  <div class="vrail" id="vrail" tabindex="0" aria-label="영상 넘겨 보기">
+    <figure class="vc"><div class="vbox"><video src="video/kimdaeri.mp4" poster="video/kimdaeri.jpg" controls playsinline preload="none"></video></div><figcaption>퇴근길 김대리</figcaption></figure>
+    <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/menu.mp4" poster="video/menu.jpg" controls playsinline preload="none"></video></div><figcaption>메뉴 소개</figcaption></figure>
+    <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/dance.mp4" poster="video/dance.jpg" controls playsinline preload="none"></video></div><figcaption>가게 앞 춤판</figcaption></figure>
+    <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/notme.mp4" poster="video/notme.jpg" controls playsinline preload="none"></video></div><figcaption>사장님 이야기</figcaption></figure>
+    <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/keypad.mp4" poster="video/keypad.jpg" controls playsinline preload="none"></video></div><figcaption>덕산으로 전화</figcaption></figure>
+    <figure class="vc" data-only="dongdaegu"><div class="vbox"><video src="video/d_owner.mp4" poster="video/d_owner.jpg" controls playsinline preload="none"></video></div><figcaption>동대구점 사장님 이야기</figcaption></figure>
+    <figure class="vc" data-only="dongdaegu"><div class="vbox"><video src="video/d_dance.mp4" poster="video/d_dance.jpg" controls playsinline preload="none"></video></div><figcaption>가게 앞 춤판</figcaption></figure>
+    <figure class="vc" data-only="dongdaegu"><div class="vbox"><video src="video/d_keypad.mp4" poster="video/d_keypad.jpg" controls playsinline preload="none"></video></div><figcaption>덕산으로 전화</figcaption></figure>
+    <figure class="vc"><div class="vbox"><video src="video/wow.mp4" poster="video/wow.jpg" controls playsinline preload="none"></video></div><figcaption>고기 굽는 냄새</figcaption></figure>
+  </div>
 </div></section>
 
 <div class="mq m3" aria-hidden="true"><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span></div>
@@ -486,6 +496,7 @@ function setBranch(k,push){
   const b=B[k];if(!b)return;window.dsBranch=k;
   document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===k));
   document.querySelectorAll("[data-only]").forEach(x=>x.hidden=x.dataset.only!==k);
+  {const vr=document.getElementById("vrail");if(vr){vr.querySelectorAll("video").forEach(v=>{if(v.closest("[hidden]"))v.pause()});vr.scrollLeft=0}}
   const telH="tel:"+b.tel.replace(/-/g,"");
   document.querySelectorAll("[data-cta]").forEach(x=>x.innerHTML=`<a class="pill k" href="${telH}">전화 예약 <small>${b.tel}</small></a><a class="pill" href="${b.map}">${b.rsvLabel?"네이버 예약":"길찾기"}</a>`);
   const f=$("#fab");if(b.rsvLabel){f.href=b.map;f.innerHTML="길찾기<br>지도"}else{f.href="#menu";f.innerHTML="메뉴<br>보기"}
@@ -517,7 +528,7 @@ document.addEventListener("click",e=>{
   const s=e.target.closest("[data-s]");if(s){show(+s.dataset.s);run()}
   if(e.target.closest("#pz")){paused=!paused;const p=$("#pz");p.textContent=paused?"▶":"Ⅱ";p.setAttribute("aria-label",paused?"재생":"멈춤");run()}
 });
-["mains","sidesR","gal"].forEach(id=>document.getElementById(id).addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();step(e.currentTarget,e.key==="ArrowRight"?1:-1)}}));
+["mains","sidesR","gal","vrail"].forEach(id=>document.getElementById(id).addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();step(e.currentTarget,e.key==="ArrowRight"?1:-1)}}));
 $("#copyAddr").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#addr").textContent);e.target.textContent="복사됨"}catch(_){e.target.textContent="길게 눌러 복사"}});
 const start=()=>{const h=location.hash.slice(1);setBranch(B[h]?h:"chilgok",false)};
 addEventListener("hashchange",start);start();
@@ -594,7 +605,7 @@ sb.addEventListener("click",e=>{e.stopPropagation();if(au.paused){off=false;try{
 const first=()=>{removeEventListener("pointerdown",first);removeEventListener("keydown",first);if(!off&&au.paused)play()};
 addEventListener("pointerdown",first);addEventListener("keydown",first);
 if(!off)play();
-const sv=$("#shortV");if(sv){sv.addEventListener("play",()=>{if(!au.paused){au.pause();ui(false);sv.dataset.bgm="1"}});sv.addEventListener("pause",()=>{if(sv.dataset.bgm&&!off){sv.dataset.bgm="";play()}})}
+document.querySelectorAll("#vrail video").forEach(sv=>{sv.addEventListener("play",()=>{document.querySelectorAll("#vrail video").forEach(o=>{if(o!==sv&&!o.paused)o.pause()});if(!au.paused){au.pause();ui(false);window.dsVB=1}});sv.addEventListener("pause",()=>{setTimeout(()=>{const any=[...document.querySelectorAll("#vrail video")].some(o=>!o.paused);if(!any&&window.dsVB&&!off){window.dsVB=0;play()}},300)})});
 }
 </script>
 </body>
