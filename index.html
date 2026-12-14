@@ -602,9 +602,12 @@ let off=false;try{off=localStorage.getItem("dsBgmOff")==="1"}catch(e){}
 const ui=on=>{sb.setAttribute("aria-pressed",on);sb.querySelector("span").textContent=on?"음악 끄기":"음악 켜기";sb.setAttribute("aria-label",on?"배경음악 끄기":"배경음악 켜기")};
 const play=()=>au.play().then(()=>ui(true)).catch(()=>ui(false));
 sb.addEventListener("click",e=>{e.stopPropagation();if(au.paused){off=false;try{localStorage.removeItem("dsBgmOff")}catch(_){}play()}else{au.pause();ui(false);off=true;try{localStorage.setItem("dsBgmOff","1")}catch(_){}}});
-const first=()=>{removeEventListener("pointerdown",first);removeEventListener("keydown",first);if(!off&&au.paused)play()};
+const vPlaying=()=>[...document.querySelectorAll("#vrail video")].some(o=>!o.paused);
+const first=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("#vrail,#shorts .nav"))return;removeEventListener("pointerdown",first);removeEventListener("keydown",first);if(!off&&au.paused&&!vPlaying())play()};
+au.addEventListener("play",()=>{if(vPlaying()){au.pause();ui(false)}});
 addEventListener("pointerdown",first);addEventListener("keydown",first);
-if(!off)play();
+if(!off&&!vPlaying())play();
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.intersectionRatio<0.5&&!en.target.paused)en.target.pause()}),{threshold:[0,0.5]});document.querySelectorAll("#vrail video").forEach(v=>io.observe(v))}
 document.querySelectorAll("#vrail video").forEach(sv=>{sv.addEventListener("play",()=>{document.querySelectorAll("#vrail video").forEach(o=>{if(o!==sv&&!o.paused)o.pause()});if(!au.paused){au.pause();ui(false);window.dsVB=1}});sv.addEventListener("pause",()=>{setTimeout(()=>{const any=[...document.querySelectorAll("#vrail video")].some(o=>!o.paused);if(!any&&window.dsVB&&!off){window.dsVB=0;play()}},300)})});
 }
 </script>
