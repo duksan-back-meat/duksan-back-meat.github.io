@@ -537,7 +537,7 @@ document.addEventListener("click",e=>{
 });
 ["mains","sidesR","gal","vrail"].forEach(id=>document.getElementById(id).addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();step(e.currentTarget,e.key==="ArrowRight"?1:-1)}}));
 $("#copyAddr").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#addr").textContent);e.target.textContent="복사됨"}catch(_){e.target.textContent="길게 눌러 복사"}});
-const start=()=>{const h=location.hash.slice(1);setBranch(B[h]?h:"chilgok",false)};
+const start=()=>{const h=location.hash.slice(1).split(/[?&]/)[0];setBranch(B[h]?h:"chilgok",false)};
 addEventListener("hashchange",start);start();
 
 
@@ -585,21 +585,31 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-fc]")){e.preven
   if(e.target.closest("[data-fcx]")||e.target===fc)fc.close()});
 
 /* 방문자 집계 (GoatCounter, 쿠키·개인정보 없음). 지점 화면별로 /chilgok, /dongdaegu 로 셈 */
-const gcBranch=()=>{const h=location.hash.slice(1);return B[h]?h:"chilgok"};
+const gcBranch=()=>B[window.dsBranch]?window.dsBranch:"chilgok";
 const gcSend=o=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count(o)}catch(e){}};
+/* 광고 손님 구분: 메타 광고 링크 끝에 붙인 utm_medium=paid(또는 ad·cpc)로 알아봄. 한 번 들어오면 창 닫을 때까지 광고 손님으로 셈 */
+const dsQ=new URLSearchParams(location.search+"&"+(location.hash.split("?")[1]||""));
+let dsAd=/^(paid|ad|ads|cpc|paid_social)$/i.test(dsQ.get("utm_medium")||"");
+try{if(dsAd)sessionStorage.setItem("dsAd","1");else dsAd=sessionStorage.getItem("dsAd")==="1"}catch(e){}
+let dsSkip=false;try{dsSkip=localStorage.getItem("skipgc")==="t"}catch(e){}
+/* 메타 픽셀: 지점마다 따로 (칠곡본점 광고 계정 / 동대구점 광고 계정). 전화·길찾기 누르면 그 지점 광고 계정에 알림 */
+const PX={chilgok:"1631161044990465",dongdaegu:"1171704072248792"};
+if(!dsSkip){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  Object.values(PX).forEach(id=>fbq("init",id));fbq("trackSingle",PX[gcBranch()],"PageView")}
+const pxSend=(ev,k)=>{try{window.fbq&&fbq("trackSingle",PX[k],ev,{branch:B[k].name})}catch(e){}};
 window.goatcounter={no_onload:true};
 const gs=document.createElement("script");gs.async=true;gs.src="https://gc.zgo.at/count.js";
 gs.dataset.goatcounter="https://"+window.DS_GC+".goatcounter.com/count";
-gs.onload=()=>gcSend({path:"/"+gcBranch(),title:"덕산뒷고기 "+B[gcBranch()].name});
+gs.onload=()=>{const k=gcBranch();gcSend({path:"/"+k,title:"덕산뒷고기 "+B[k].name});if(dsAd)gcSend({path:"ad-"+k,title:B[k].name+" 광고로 들어옴",event:true})};
 document.head.appendChild(gs);
 document.addEventListener("click",e=>{
   const a=e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href"),k=gcBranch();
-  if(h.startsWith("tel:")&&!/1551-?6617/.test(h))gcSend({path:"call-"+k,title:B[k].name+" 전화 누름",event:true});
-  else if(/naver\.me|map\.naver|booking\.naver/.test(h))gcSend({path:"map-"+k,title:B[k].name+" 길찾기 누름",event:true});
+  if(h.startsWith("tel:")&&!/1551-?6617/.test(h)){gcSend({path:"call-"+k,title:B[k].name+" 전화 누름",event:true});if(dsAd)gcSend({path:"ad-call-"+k,title:B[k].name+" 광고 손님 전화 누름",event:true});pxSend("Contact",k)}
+  else if(/naver\.me|map\.naver|booking\.naver/.test(h)){gcSend({path:"map-"+k,title:B[k].name+" 길찾기 누름",event:true});if(dsAd)gcSend({path:"ad-map-"+k,title:B[k].name+" 광고 손님 길찾기 누름",event:true});pxSend("FindLocation",k)}
 });
 /* 관리자 메뉴: 바닥글 로고를 빠르게 5번 누르거나 주소 끝에 #admin */
 let tapN=0,tapT=0;
-const admin=()=>{if(window.dsAdminOpen)return window.dsAdminOpen();const s=document.createElement("script");s.src="admin.js?v=2";document.body.appendChild(s)};
+const admin=()=>{if(window.dsAdminOpen)return window.dsAdminOpen();const s=document.createElement("script");s.src="admin.js?v=3";document.body.appendChild(s)};
 $("#flogo").addEventListener("click",e=>{const n=Date.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5){e.preventDefault();tapN=0;admin()}});
 if(location.hash==="#admin")admin();
 $("#admLink").addEventListener("click",e=>{e.preventDefault();admin()});

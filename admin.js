@@ -8,6 +8,7 @@ const KEY="dsAdminOk";
 const BR={chilgok:"칠곡본점",dongdaegu:"동대구점"};
 const br=()=>BR[window.dsBranch]?window.dsBranch:"chilgok";   /* 지금 보고 있는 지점 화면 */
 const rows=k=>[["홈페이지 방문","/"+k],["전화 누름","call-"+k],["길찾기 누름","map-"+k]];
+const adRows=k=>[["광고 보고 들어옴","ad-"+k],["광고 손님 전화","ad-call-"+k],["광고 손님 길찾기","ad-map-"+k]];
 const PER=[["오늘","today"],["7일","week"],["30일","month"],["전체",""]];
 
 const css=`
@@ -29,6 +30,7 @@ const css=`
 .adm tr.big td{font-size:17px}.adm tr.big td.n{font-size:26px;color:#d71920}
 .adm .btn{display:block;text-align:center;text-decoration:none;background:#d71920;color:#fff;font-weight:700;border-radius:14px;padding:14px;margin-top:16px}
 .adm .btn.g{background:#f6f2ef;color:#1c1817;border:0;width:100%;font:inherit;font-weight:700;cursor:pointer}
+.adm .h3{font-size:16px;margin:18px 0 4px;color:#6d6461}
 .adm .note{font-size:13px;color:#6d6461;margin-top:14px;line-height:1.55}
 `;
 let root,period="today";
@@ -72,9 +74,11 @@ function panel(){
   <p class="s">${BR[br()]} 화면을 연 손님 수와 버튼 누른 횟수입니다.</p>
   <div class="tabs">${PER.map(p=>`<button type="button" data-p="${p[1]}" aria-pressed="${p[1]===period}">${p[0]}</button>`).join("")}</div>
   <table><tbody>${rows(br()).map((r,i)=>`<tr${i?"":' class="big"'}><td>${r[0]}</td><td class="n" data-c="${r[1]}">…</td></tr>`).join("")}</tbody></table>
+  <h3 class="h3">그중 메타 광고로 온 손님</h3>
+  <table><tbody>${adRows(br()).map((r,i)=>`<tr${i?"":' class="big"'}><td>${r[0]}</td><td class="n" data-c="${r[1]}">…</td></tr>`).join("")}</tbody></table>
   <a class="btn" href="https://${GC}.goatcounter.com/?filter=${encodeURIComponent("/"+br())}" target="_blank" rel="noopener">자세히 보기 (어디서 들어왔는지 · 시간대)</a>
   <button class="btn g" type="button" id="admSkip">${skip?"이 휴대폰 다시 집계에 넣기":"이 휴대폰은 집계에서 빼기"}</button>
-  <p class="note">· 숫자는 최대 4시간 늦게 바뀝니다.<br>· "자세히 보기"는 GoatCounter에 사장님 이메일로 로그인해야 보입니다. 메타 광고·인스타·네이버 중 어디서 왔는지는 거기 "Referrers(유입)"에 나옵니다.<br>· 손님 이름·전화번호 같은 개인정보는 모으지 않습니다.</p></div>`;
+  <p class="note">· 숫자는 최대 4시간 늦게 바뀝니다.<br>· "자세히 보기"는 GoatCounter에 사장님 이메일로 로그인해야 보입니다. 메타 광고·인스타·네이버 중 어디서 왔는지는 거기 "Referrers(유입)"에 나옵니다.<br>· "메타 광고로 온 손님"은 광고 링크에 광고 표시(utm_medium=paid)를 붙인 뒤부터 셉니다.<br>· 전화·길찾기 누른 횟수는 메타 광고 관리자에도 전달됩니다(메타 픽셀). 광고 관리자 열 맞춤에서 "연락하기·위치 찾기"로 볼 수 있습니다.<br>· 손님 이름·전화번호 같은 개인정보는 모으지 않습니다.</p></div>`;
   root.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{period=b.dataset.p;panel()}));
   root.querySelector("#admSkip").addEventListener("click",()=>{try{skip?localStorage.removeItem("skipgc"):localStorage.setItem("skipgc","t")}catch(e){}panel()});
   root.querySelectorAll("[data-c]").forEach(async td=>{td.textContent=await count(td.dataset.c)});
