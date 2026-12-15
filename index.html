@@ -212,6 +212,7 @@ dialog.fc[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
 dialog.fc h3{font-size:28px}dialog.fc p{margin:10px 0 18px;color:var(--mut)}
 dialog.fc .pill{background:var(--red)}
+dialog.fc .fcw{margin-top:14px;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:14px;word-break:keep-all}dialog.fc .fcw b{display:block;font-size:16px;margin-bottom:4px}dialog.fc .fcw span{color:var(--mut);font-size:14px;line-height:1.5}
 dialog.fc .x{all:unset;cursor:pointer;position:absolute;right:14px;top:10px;font-size:28px;color:var(--mut);padding:4px 8px}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .in>*{animation:none}.why .card{position:relative;top:auto}.scrl::after{animation:none}dialog.fc[open]{animation:none}}
 
@@ -432,20 +433,22 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
         <dt>예약</dt><dd id="rsv"></dd>
       </dl>
       <div class="cta" data-cta></div>
-      <p class="other"><button type="button" class="ask" data-fc>가맹문의 · 1551-6617</button></p>
+      <p class="other"><button type="button" class="ask" data-fc>가맹·전수창업 문의 · 1551-6617</button></p>
     </div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <div><a class="logo" id="flogo" href="#top"><b>덕산</b> <i>뒷고기</i></a><div>국내산 뒷고기·냉삼 전문점</div></div>
-  <div>인스타그램 <a href="https://www.instagram.com/duksan_back_meat/">@duksan_back_meat</a><br><button type="button" class="ask" data-fc>가맹문의 1551-6617</button><br><a href="#admin" id="admLink" style="color:#7d7471;font-size:13px;text-decoration:none">관리자</a></div>
+  <div>인스타그램 <a href="https://www.instagram.com/duksan_back_meat/">@duksan_back_meat</a><br><button type="button" class="ask" data-fc>가맹·전수창업 문의 1551-6617</button><br><a href="#admin" id="admLink" style="color:#7d7471;font-size:13px;text-decoration:none">관리자</a></div>
 </div></footer>
 
 <dialog class="fc" id="fc" aria-labelledby="fcT">
   <button type="button" class="x" data-fcx aria-label="닫기">×</button>
-  <h3 id="fcT">가맹문의</h3>
-  <p>덕산뒷고기 가맹 상담은 전화로 받습니다.</p>
+  <h3 id="fcT">창업 문의</h3>
+  <div class="fcw"><b>가맹 창업</b><span>덕산뒷고기 이름으로 가게를 엽니다.</span></div>
+  <div class="fcw"><b>전수 창업</b><span>덕산뒷고기의 고기 손질법과 메뉴를 배워, 원하는 가게 이름으로 창업합니다.</span></div>
+  <p>교육 내용·기간·비용은 상담 후 안내합니다. 상담은 전화로 받습니다.</p>
   <a class="pill" href="tel:15516617">전화 걸기 <small>1551-6617</small></a>
 </dialog>
 <audio id="bgm" src="bgm.mp3?v=3" loop preload="none"></audio>
