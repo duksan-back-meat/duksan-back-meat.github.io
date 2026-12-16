@@ -330,6 +330,7 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
 @media(prefers-reduced-motion:reduce){body{transition:none}.hx>*{animation:none}.bleed img{transform:none!important}}
 .vrail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 2px 8px;scrollbar-width:thin}.vrail.one{justify-content:center}.vc{flex:0 0 min(76%,300px);margin:0;scroll-snap-align:center}.vc[hidden]{display:none}.vbox{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 12px 32px rgba(0,0,0,.25)}.vbox video{display:block;width:100%;aspect-ratio:9/16;background:#000}.vc figcaption{margin-top:10px;text-align:center;font-weight:700;word-break:keep-all}
 .vc.wide{flex-basis:min(92%,520px)}.vc.wide .vbox video{aspect-ratio:16/9}.vrail{align-items:center}
+.vbox{position:relative}.vbox video{cursor:pointer}.vplay{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;padding:0}.vplay::after{content:"";position:absolute;left:27px;top:21px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #111}.vbox.on .vplay{display:none}.vbar{position:absolute;left:0;right:0;bottom:0;height:22px;cursor:pointer;display:flex;align-items:flex-end}.vbar i{display:block;height:4px;width:0;background:#d8b25a}.vbox:not(.st) .vbar{display:none}
 </style>
 </head>
 <body>
@@ -627,6 +628,7 @@ if(!off&&!vPlaying())play();
 const stopAll=()=>{document.querySelectorAll("video,audio").forEach(m=>{if(!m.paused)m.pause()});ui(false)};
 addEventListener("pagehide",stopAll);document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAll()});addEventListener("blur",()=>{if(document.hidden)stopAll()});
 if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.intersectionRatio<0.5&&!en.target.paused)en.target.pause()}),{threshold:[0,0.5]});document.querySelectorAll("#vrail video").forEach(v=>io.observe(v))}
+document.querySelectorAll("#vrail video").forEach(v=>{v.removeAttribute("controls");const b=v.parentNode,p=document.createElement("button");p.className="vplay";p.type="button";p.setAttribute("aria-label","영상 재생");const bar=document.createElement("div");bar.className="vbar";const i=document.createElement("i");bar.appendChild(i);b.appendChild(p);b.appendChild(bar);const tg=()=>{if(v.paused)v.play();else v.pause()};p.addEventListener("click",tg);v.addEventListener("click",tg);v.addEventListener("play",()=>b.classList.add("on","st"));v.addEventListener("pause",()=>b.classList.remove("on"));v.addEventListener("ended",()=>b.classList.remove("on"));v.addEventListener("timeupdate",()=>{if(v.duration)i.style.width=(v.currentTime/v.duration*100)+"%"});bar.addEventListener("click",e=>{const r=bar.getBoundingClientRect();if(v.duration)v.currentTime=(e.clientX-r.left)/r.width*v.duration})});
 document.querySelectorAll("#vrail video").forEach(sv=>{sv.addEventListener("play",()=>{document.querySelectorAll("#vrail video").forEach(o=>{if(o!==sv&&!o.paused)o.pause()});if(!au.paused){au.pause();ui(false)}});});
 }
 </script>
