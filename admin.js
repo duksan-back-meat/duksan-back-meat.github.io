@@ -100,7 +100,7 @@ function panel(){
   Promise.all(SRC.map(r=>count("src-"+k+"-"+r[1]))).then(vs=>{const n=vs.map(num),t=n.reduce((a,b)=>a+b,0);
     root&&root.querySelectorAll("#admSrc tr").forEach((tr,i)=>{tr.querySelector(".n").textContent=vs[i]==="?"?"?":n[i]+(t?` (${Math.round(n[i]/t*100)}%)`:"");if(!n[i]&&vs[i]!=="?")tr.style.opacity=".45"})});
   root.querySelectorAll("#admCmp tr").forEach(async tr=>{const vs=await Promise.all(tr.dataset.k.split(",").map(c=>count("cmp-"+k+"-"+c)));
-    tr.querySelector(".n").textContent=vs.includes("?")?"?":vs.map(num).reduce((a,b)=>a+b,0)});
+    const t=vs.map(num).reduce((a,b)=>a+b,0);tr.querySelector(".n").textContent=vs.includes("?")?"?":t;if(!t&&!vs.includes("?"))tr.style.opacity=".45"});
 }
 
 window.dsAdminOpen=open;
