@@ -601,7 +601,15 @@ const pxSend=(ev,k)=>{try{window.fbq&&fbq("trackSingle",PX[k],ev,{branch:B[k].na
 window.goatcounter={no_onload:true};
 const gs=document.createElement("script");gs.async=true;gs.src="https://gc.zgo.at/count.js";
 gs.dataset.goatcounter="https://"+window.DS_GC+".goatcounter.com/count";
-gs.onload=()=>{const k=gcBranch();gcSend({path:"/"+k,title:"덕산뒷고기 "+B[k].name});if(dsAd)gcSend({path:"ad-"+k,title:B[k].name+" 광고로 들어옴",event:true})};
+gs.onload=()=>{const k=gcBranch();gcSend({path:"/"+k,title:"덕산뒷고기 "+B[k].name});if(dsAd)gcSend({path:"ad-"+k,title:B[k].name+" 광고로 들어옴",event:true});
+  /* 유입처·캠페인도 따로 셈 → 관리자 메뉴에서 바로 보임 */
+  let rh="";try{rh=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+  const us=(dsQ.get("utm_source")||"").toLowerCase(),r=(us+" "+rh).toLowerCase();
+  const w=x=>new RegExp("(^|[^a-z])("+x+")($|[^a-z])").test(r);
+  const src=w("ig")||/instagram/.test(r)?"ig":w("fb")||/facebook/.test(r)?"fb":w("meta|an|msg|threads")||/threads\.net/.test(r)||(dsAd&&!us)?"meta":/naver/.test(r)?"naver":/google/.test(r)?"google":/kakao|daum/.test(r)?"kakao":rh&&!rh.endsWith("github.io")?"etc":"direct";
+  gcSend({path:"src-"+k+"-"+src,title:B[k].name+" 유입 "+src,event:true});
+  const cp=(dsQ.get("utm_campaign")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,60);
+  if(cp)gcSend({path:"cmp-"+k+"-"+cp,title:B[k].name+" 캠페인 "+cp,event:true})};
 document.head.appendChild(gs);
 document.addEventListener("click",e=>{
   const a=e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href"),k=gcBranch();
@@ -610,7 +618,7 @@ document.addEventListener("click",e=>{
 });
 /* 관리자 메뉴: 바닥글 로고를 빠르게 5번 누르거나 주소 끝에 #admin */
 let tapN=0,tapT=0;
-const admin=()=>{if(window.dsAdminOpen)return window.dsAdminOpen();const s=document.createElement("script");s.src="admin.js?v=3";document.body.appendChild(s)};
+const admin=()=>{if(window.dsAdminOpen)return window.dsAdminOpen();const s=document.createElement("script");s.src="admin.js?v=4";document.body.appendChild(s)};
 $("#flogo").addEventListener("click",e=>{const n=Date.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5){e.preventDefault();tapN=0;admin()}});
 if(location.hash==="#admin")admin();
 $("#admLink").addEventListener("click",e=>{e.preventDefault();admin()});
