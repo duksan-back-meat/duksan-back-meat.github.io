@@ -12,10 +12,9 @@ const adRows=k=>[["광고 보고 들어옴","ad-"+k],["광고 손님 전화","ad
 const SRC=[["메타 광고","meta"],["인스타그램","ig"],["페이스북","fb"],["네이버","naver"],["구글","google"],["카카오톡·다음","kakao"],["다른 사이트","etc"],["주소 직접·기타","direct"]];
 /* 캠페인: 광고 링크의 utm_campaign 값 → 이름. 같은 광고가 이름·번호 두 가지로 들어와서 합쳐 셈 */
 const CMP={chilgok:[["4주년 강아지 광고",["chilgok_4th_dog","120256478408180428"]],["AI춤판 광고(12/14부터 김대리 영상)",["120256479717190428"]]],
-           dongdaegu:[["동대구점 광고(김대리 영상)",["120249399534950125","dongdaegu_kimdaeri","dongdaegu"]]]};
+           dongdaegu:[] /* 동대구 캠페인 칸은 사장님 요청으로 숨김(12/17). 다시 켤 땐 ["동대구점 광고(김대리 영상)",["120249399534950125","dongdaegu_kimdaeri"]] */};
 /* 새 칸이 생기기 전(12/10~12/17 오전) 숫자. 고정값이라 바뀌지 않음 */
-const PAST={chilgok:{t:"12/10~12/17 오전",r:[["홈페이지 방문","230"],["메타 광고(META)","97 (42%)",1],["인스타그램","93 (40%)",1],["페이스북","21 (9%)",1],["주소 직접·기타","17 (7%)",1],["네이버","1",1],["4주년 강아지 광고","193",1],["AI춤판 광고(12/14부터 김대리 영상)","13",1]]},
-  dongdaegu:{t:"12/10~12/17 오전",r:[["홈페이지 방문","316"],["메타 광고(META)","166 (53%)",1],["인스타그램","127 (40%)",1],["페이스북","19 (6%)",1],["주소 직접·기타","1",1],["네이버","1",1],["동대구점 광고(김대리 영상)","311",1]]}};
+const PAST={}; /* 지난 기록 칸은 사장님 요청으로 숨김(12/17) */
 const PER=[["오늘","today"],["7일","week"],["30일","month"],["전체",""]];
 
 const css=`
@@ -86,13 +85,13 @@ function panel(){
   <table><tbody>${adRows(br()).map((r,i)=>`<tr${i?"":' class="big"'}><td>${r[0]}</td><td class="n" data-c="${r[1]}">…</td></tr>`).join("")}</tbody></table>
   <h3 class="h3">어디서 들어왔나 (유입처)</h3>
   <table><tbody id="admSrc">${SRC.map(r=>`<tr data-s="${r[1]}"><td>${r[0]}</td><td class="n">…</td></tr>`).join("")}</tbody></table>
-  <h3 class="h3">어떤 광고에서 (캠페인)</h3>
-  <table><tbody id="admCmp">${(CMP[br()]||[]).map(r=>`<tr data-k="${r[1].join(",")}"><td>${r[0]}</td><td class="n">…</td></tr>`).join("")}</tbody></table>
+  ${(CMP[br()]||[]).length?`<h3 class="h3">어떤 광고에서 (캠페인)</h3>
+  <table><tbody id="admCmp">${CMP[br()].map(r=>`<tr data-k="${r[1].join(",")}"><td>${r[0]}</td><td class="n">…</td></tr>`).join("")}</tbody></table>`:""}
   ${PAST[br()]?`<h3 class="h3">지난 기록 (${PAST[br()].t}, GoatCounter에서 옮겨 적음)</h3>
   <table><tbody>${PAST[br()].r.map((r,i)=>`<tr${r[2]?' class="sub"':''}><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join("")}</tbody></table>`:""}
   <a class="btn" href="https://${GC}.goatcounter.com/?filter=${encodeURIComponent("/"+br())}" target="_blank" rel="noopener">자세히 보기 (어디서 들어왔는지 · 시간대)</a>
   <button class="btn g" type="button" id="admSkip">${skip?"이 휴대폰 다시 집계에 넣기":"이 휴대폰은 집계에서 빼기"}</button>
-  <p class="note">· 숫자는 최대 4시간 늦게 바뀝니다.<br>· "자세히 보기"는 GoatCounter에 사장님 이메일로 로그인해야 보입니다. 위 유입처·캠페인 숫자는 12월 17일부터 셉니다. 그 전 숫자는 "지난 기록"에 적어 두었습니다.<br>· "메타 광고로 온 손님"은 광고 링크에 광고 표시(utm_medium=paid)를 붙인 뒤부터 셉니다.<br>· 전화·길찾기 누른 횟수는 메타 광고 관리자에도 전달됩니다(메타 픽셀). 광고 관리자 열 맞춤에서 "연락하기·위치 찾기"로 볼 수 있습니다.<br>· 손님 이름·전화번호 같은 개인정보는 모으지 않습니다.</p></div>`;
+  <p class="note">· 숫자는 최대 4시간 늦게 바뀝니다.<br>· "자세히 보기"는 GoatCounter에 사장님 이메일로 로그인해야 보입니다. 위 유입처·캠페인 숫자는 12월 17일부터 셉니다. 그 전 숫자는 "자세히 보기"에서 보세요.<br>· "메타 광고로 온 손님"은 광고 링크에 광고 표시(utm_medium=paid)를 붙인 뒤부터 셉니다.<br>· 전화·길찾기 누른 횟수는 메타 광고 관리자에도 전달됩니다(메타 픽셀). 광고 관리자 열 맞춤에서 "연락하기·위치 찾기"로 볼 수 있습니다.<br>· 손님 이름·전화번호 같은 개인정보는 모으지 않습니다.</p></div>`;
   root.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{period=b.dataset.p;panel()}));
   root.querySelector("#admSkip").addEventListener("click",()=>{try{skip?localStorage.removeItem("skipgc"):localStorage.setItem("skipgc","t")}catch(e){}panel()});
   root.querySelectorAll("[data-c]").forEach(async td=>{td.textContent=await count(td.dataset.c)});
