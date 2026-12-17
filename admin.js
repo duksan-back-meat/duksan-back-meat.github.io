@@ -13,6 +13,8 @@ const SRC=[["메타 광고","meta"],["인스타그램","ig"],["페이스북","fb
 /* 캠페인: 광고 링크의 utm_campaign 값 → 이름. 같은 광고가 이름·번호 두 가지로 들어와서 합쳐 셈 */
 const CMP={chilgok:[["4주년 강아지 광고",["chilgok_4th_dog","120256478408180428"]],["김대리 광고(예전 AI춤판 자리)",["120256479717190428"]]],
            dongdaegu:[["동대구점 광고",["120249399534950125","dongdaegu"]]]};
+/* 새 칸이 생기기 전(12/10~12/17 오전) 숫자. 고정값이라 바뀌지 않음 */
+const PAST={chilgok:{t:"12/10~12/17 오전",r:[["홈페이지 방문","230"],["메타 광고(META)","97 (42%)",1],["인스타그램","93 (40%)",1],["페이스북","21 (9%)",1],["주소 직접·기타","17 (7%)",1],["네이버","1",1],["4주년 강아지 광고","193",1],["김대리 광고(예전 AI춤판 자리)","13",1]]}};
 const PER=[["오늘","today"],["7일","week"],["30일","month"],["전체",""]];
 
 const css=`
@@ -35,6 +37,7 @@ const css=`
 .adm .btn{display:block;text-align:center;text-decoration:none;background:#d71920;color:#fff;font-weight:700;border-radius:14px;padding:14px;margin-top:16px}
 .adm .btn.g{background:#f6f2ef;color:#1c1817;border:0;width:100%;font:inherit;font-weight:700;cursor:pointer}
 .adm .h3{font-size:16px;margin:18px 0 4px;color:#6d6461}
+.adm tr.sub td{font-size:14px;color:#4a4341}.adm tr.sub td.n{font-size:16px}
 .adm .note{font-size:13px;color:#6d6461;margin-top:14px;line-height:1.55}
 `;
 let root,period="today";
@@ -84,9 +87,11 @@ function panel(){
   <table><tbody id="admSrc">${SRC.map(r=>`<tr data-s="${r[1]}"><td>${r[0]}</td><td class="n">…</td></tr>`).join("")}</tbody></table>
   <h3 class="h3">어떤 광고에서 (캠페인)</h3>
   <table><tbody id="admCmp">${(CMP[br()]||[]).map(r=>`<tr data-k="${r[1].join(",")}"><td>${r[0]}</td><td class="n">…</td></tr>`).join("")}</tbody></table>
+  ${PAST[br()]?`<h3 class="h3">지난 기록 (${PAST[br()].t}, GoatCounter에서 옮겨 적음)</h3>
+  <table><tbody>${PAST[br()].r.map((r,i)=>`<tr${r[2]?' class="sub"':''}><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join("")}</tbody></table>`:""}
   <a class="btn" href="https://${GC}.goatcounter.com/?filter=${encodeURIComponent("/"+br())}" target="_blank" rel="noopener">자세히 보기 (어디서 들어왔는지 · 시간대)</a>
   <button class="btn g" type="button" id="admSkip">${skip?"이 휴대폰 다시 집계에 넣기":"이 휴대폰은 집계에서 빼기"}</button>
-  <p class="note">· 숫자는 최대 4시간 늦게 바뀝니다.<br>· "자세히 보기"는 GoatCounter에 사장님 이메일로 로그인해야 보입니다. 위 유입처·캠페인 숫자는 12월 17일부터 셉니다. 그 전 숫자는 "자세히 보기"에서 보세요.<br>· "메타 광고로 온 손님"은 광고 링크에 광고 표시(utm_medium=paid)를 붙인 뒤부터 셉니다.<br>· 전화·길찾기 누른 횟수는 메타 광고 관리자에도 전달됩니다(메타 픽셀). 광고 관리자 열 맞춤에서 "연락하기·위치 찾기"로 볼 수 있습니다.<br>· 손님 이름·전화번호 같은 개인정보는 모으지 않습니다.</p></div>`;
+  <p class="note">· 숫자는 최대 4시간 늦게 바뀝니다.<br>· "자세히 보기"는 GoatCounter에 사장님 이메일로 로그인해야 보입니다. 위 유입처·캠페인 숫자는 12월 17일부터 셉니다. 그 전 숫자는 "지난 기록"에 적어 두었습니다.<br>· "메타 광고로 온 손님"은 광고 링크에 광고 표시(utm_medium=paid)를 붙인 뒤부터 셉니다.<br>· 전화·길찾기 누른 횟수는 메타 광고 관리자에도 전달됩니다(메타 픽셀). 광고 관리자 열 맞춤에서 "연락하기·위치 찾기"로 볼 수 있습니다.<br>· 손님 이름·전화번호 같은 개인정보는 모으지 않습니다.</p></div>`;
   root.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{period=b.dataset.p;panel()}));
   root.querySelector("#admSkip").addEventListener("click",()=>{try{skip?localStorage.removeItem("skipgc"):localStorage.setItem("skipgc","t")}catch(e){}panel()});
   root.querySelectorAll("[data-c]").forEach(async td=>{td.textContent=await count(td.dataset.c)});
