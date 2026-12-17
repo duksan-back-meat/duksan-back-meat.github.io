@@ -95,7 +95,7 @@ function panel(){
   root.querySelectorAll("[data-c]").forEach(async td=>{td.textContent=await count(td.dataset.c)});
   const k=br(),num=v=>+String(v).replace(/[^0-9]/g,"")||0;
   root.querySelectorAll("#admCmp tr").forEach(async tr=>{const vs=await Promise.all(tr.dataset.k.split(",").map(c=>count("cmp-"+k+"-"+c)));
-    tr.querySelector(".n").textContent=vs.includes("?")?"?":vs.map(num).reduce((a,b)=>a+b,0)});
+    const t=vs.map(num).reduce((a,b)=>a+b,0);tr.querySelector(".n").textContent=vs.includes("?")?"?":t;if(!t&&!vs.includes("?"))tr.style.opacity=".45"});
 }
 
 window.dsAdminOpen=open;
