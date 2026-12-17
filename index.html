@@ -618,7 +618,7 @@ document.addEventListener("click",e=>{
 });
 /* 관리자 메뉴: 바닥글 로고를 빠르게 5번 누르거나 주소 끝에 #admin */
 let tapN=0,tapT=0;
-const admin=()=>{if(window.dsAdminOpen)return window.dsAdminOpen();const s=document.createElement("script");s.src="admin.js?v=6";document.body.appendChild(s)};
+const admin=()=>{if(window.dsAdminOpen)return window.dsAdminOpen();const s=document.createElement("script");s.src="admin.js?v=9";document.body.appendChild(s)};
 $("#flogo").addEventListener("click",e=>{const n=Date.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5){e.preventDefault();tapN=0;admin()}});
 if(location.hash==="#admin")admin();
 $("#admLink").addEventListener("click",e=>{e.preventDefault();admin()});
