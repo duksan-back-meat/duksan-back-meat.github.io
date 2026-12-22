@@ -262,6 +262,7 @@ h1 em,.ttl em,.hero h1 em{font-style:normal;color:var(--em)}
 .L-full .hx{min-height:calc(100svh - 60px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:64px}
 .L-full .lead,.L-full .hmeta,.L-full .hmeta b{color:rgba(255,255,255,.88)}.L-full .hmeta{border-color:rgba(255,255,255,.25)}
 .L-full .eyb{color:var(--ac2)!important}.hero.L-full h1 em{color:var(--ac2)}.hero.L-full .lead{color:rgba(255,255,255,.88)}
+.adf{display:none}body.isad .adf{margin:22px calc(-1*max(5vw,20px)) 0;background:#D9B25F;color:#0F1B2D;display:flex;justify-content:space-around;align-items:center;padding:12px 8px;font-size:13px;font-weight:800;text-align:center;line-height:1.25;word-break:keep-all}body.isad .adf[hidden]{display:none}.adf b{display:block;font-size:19px;font-weight:900}@media(min-width:900px){body.isad .adf{margin:22px 0 0;max-width:560px}}
 .L-full .btn.pri{background:var(--ac2);color:var(--dk)}
 .L-full .stk{right:20px;top:20px}
 .L-full .dots{display:none}
@@ -348,6 +349,7 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
     <div class="eyb">DUKSAN BACK MEAT · DAEGU</div>
     <h1>국내산 S등급<br><em>뒷고기</em>·냉삼 전문점</h1>
     <p class="lead">돼지 한 마리에서 조금씩만 나오는 특수부위를 매일 손질합니다.</p>
+    <div class="adf" data-only="chilgok" aria-label="칠곡본점 행사"><div>생맥주 무한<b>6,900원</b></div><div>소주·맥주<b>2,000원</b></div><div>영업<b>새벽 2시</b></div></div>
     <div class="hb"><a class="btn pri" id="hTel" href="tel:07049002055">전화 예약 <span>↗</span></a><a class="btn gho" id="hMap" href="https://naver.me/x1VvDU14">길찾기 <span>↗</span></a></div>
     <div class="hmeta"><b id="hBr">칠곡본점</b><span id="hHr">매일 오후 5시 ~ 새벽 2시</span><span id="hTl">070-4900-2055</span></div>
   </div>
@@ -593,6 +595,8 @@ const gcSend=o=>{try{window.goatcounter&&window.goatcounter.count&&window.goatco
 const dsQ=new URLSearchParams(location.search+"&"+(location.hash.split("?")[1]||""));
 let dsAd=/^(paid|ad|ads|cpc|paid_social)$/i.test(dsQ.get("utm_medium")||"");
 try{if(dsAd)sessionStorage.setItem("dsAd","1");else dsAd=sessionStorage.getItem("dsAd")==="1"}catch(e){}
+/* 광고 손님에게만 첫 화면 행사 띠(칠곡본점만, data-only) */
+document.body.classList.toggle("isad",dsAd);
 let dsSkip=false;try{dsSkip=localStorage.getItem("skipgc")==="t"}catch(e){}
 /* 메타 픽셀: 지점마다 따로 (칠곡본점 광고 계정 / 동대구점 광고 계정). 전화·길찾기 누르면 그 지점 광고 계정에 알림 */
 const PX={chilgok:"1631161044990465",dongdaegu:"1171704072248792"};
