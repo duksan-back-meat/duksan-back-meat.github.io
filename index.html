@@ -487,13 +487,13 @@ const QA={chilgok:[["예약 되나요?","전화(070-4900-2055)로 예약을 받�
   ["영업시간은요?","매일 오후 5시부터 새벽 2시까지 합니다."],
   ["주차는 어디에 하나요?","가게 전용 주차장은 없습니다. 롯데시네마 앞 칠곡3지구 공영주차장(북구 구암동 771-2)이 무료이고, 걸어서 5분 정도입니다. 더 가까운 곳은 제일주차장(동천로 130-7)으로, 1시간 2,000원이고 밤 12시까지입니다."],
   ["생맥주 무한리필은 얼마예요?",BEER?"한맥 생맥주 무한리필 1인 6,900원입니다. 칠곡본점에서만 합니다.":"한맥 생맥주 무한리필 1인 6,900원입니다. 2026년 12월 17일부터 칠곡본점에서만 합니다."],
-  ["신메뉴는 뭐가 있어요?","추억의 닭똥집 8,900원, 염통구이 7,900원, 블랙새우 7,900원, 산더미 홍합탕 13,000원입니다. 칠곡본점에서만 드실 수 있습니다."],
+  ["신메뉴는 뭐가 있어요?","추억의 닭똥집 8,900원, 염통구이 7,900원, 블랙새우 7,900원, 산더미 홍합탕 13,000원입니다. 닭똥집·염통구이·블랙새우는 동대구점에서도 드실 수 있고, 산더미 홍합탕은 칠곡본점에서만 합니다."],
   ["처음 가면 뭘 시킬까요?","덕산세트 1번(45,000원)을 추천합니다. 뒷고기 2, 소금갈매기살 2에 셀프주먹밥과 차돌된장찌개가 같이 나옵니다."]],
   dongdaegu:[["예약 되나요?","전화(053-939-2055)로 예약을 받습니다."],
   ["영업시간은요?","매일 오후 5시부터 밤 12시까지 합니다."],
   ["스포츠 중계 보면서 먹을 수 있어요?","네, 매장 대형 스크린으로 야구·축구 중계를 틀어 둡니다."],
   ["처음 가면 뭘 시킬까요?","덕산세트 1번(45,000원)을 추천합니다. 뒷고기 2, 소금갈매기살 2에 셀프주먹밥과 차돌된장찌개가 같이 나옵니다."],
-  ["신메뉴·생맥주 무한리필도 있어요?",BEER?"신메뉴 4종과 생맥주 무한리필은 칠곡본점에서만 합니다.":"신메뉴 4종과 생맥주 무한리필(12월 17일부터)은 칠곡본점에서만 합니다."]]};
+  ["신메뉴·생맥주 무한리필도 있어요?","신메뉴 추억의 닭똥집 8,900원, 염통구이 7,900원, 블랙새우 7,900원은 동대구점에서도 드실 수 있습니다. 산더미 홍합탕과 생맥주 무한리필은 칠곡본점에서만 합니다."]]};
 const $=s=>document.querySelector(s);
 $("#sets").innerHTML=SETS.map(s=>`<div class="set${s[3]?" best":""}">${s[3]?'<span class="badge">BEST</span>':""}<b>${s[0]}</b><span>${s[1]}</span><div class="won">${s[2]}원</div></div>`).join("");
 const card=(img,n,sm,w,isNew)=>`<div class="item"><img src="${img}" alt="${n}" loading="lazy"><div class="t">${isNew?'<span class="new">신메뉴</span>':""}<b>${n}</b><small>${sm||"&nbsp;"}</small><span class="won">${w}원</span></div></div>`;
@@ -514,11 +514,11 @@ function setBranch(k,push){
   document.querySelectorAll("[data-cta]").forEach(x=>x.innerHTML=`<a class="pill k" href="${telH}">전화 예약 <small>${b.tel}</small></a><a class="pill" href="${b.map}">${b.rsvLabel?"네이버 예약":"길찾기"}</a>`);
   const f=$("#fab");if(b.rsvLabel){f.href=b.map;f.innerHTML="길찾기<br>지도"}else{f.href="#menu";f.innerHTML="메뉴<br>보기"}
   const ch=k==="chilgok";
-  $("#mains").innerHTML=MAINS.filter(m=>ch||!m[4]).map(m=>card(`img/m_${m[0]}.jpg?v=7`,m[1],m[2],m[3],m[4])).join("");
+  $("#mains").innerHTML=MAINS.map(m=>card(`img/m_${m[0]}.jpg?v=7`,m[1],m[2],m[3],m[4])).join("");
   const sd=SIDES.filter(x=>ch||!x[2]);
   $("#sidesR").innerHTML=sd.filter(x=>x[3]).map(x=>card(`img/s_${x[3]}.jpg?v=7`,x[0],"",x[1],x[2])).join("");
   $("#sides").innerHTML=sd.filter(x=>!x[3]).map(x=>`<div><span>${x[0]}</span><span>${x[1]}원</span></div>`).join("");
-  $("#mainsT").textContent=ch?"고기 · 신메뉴":"고기";
+  $("#mainsT").textContent="고기 · 신메뉴";
   $("#nums").innerHTML=NUMS[k].map(n=>`<div class="num"><div class="bh">${n[0]}</div><b>${n[1]}</b><span>${n[2]}</span></div>`).join("");
   $("#qa").innerHTML=QA[k].map((q,i)=>`<details${i?"":" open"}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
   $("#hours").textContent=b.hours;
