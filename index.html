@@ -265,6 +265,8 @@ h1 em,.ttl em,.hero h1 em{font-style:normal;color:var(--em)}
 .adf{margin:22px calc(-1*max(5vw,20px)) 0;background:#D9B25F;color:#0F1B2D;display:flex;justify-content:space-around;align-items:center;padding:12px 8px;font-size:13px;font-weight:800;text-align:center;line-height:1.25;word-break:keep-all}.adf[hidden]{display:none}.adf b{display:block;font-size:19px;font-weight:900}@media(min-width:900px){.adf{margin:26px 0 0;max-width:660px;font-size:15px;padding:14px 10px}.adf b{font-size:25px}}
 .L-full .btn.pri{background:var(--ac2);color:var(--dk)}
 .L-full .stk{right:20px;top:20px}
+.hero .deep{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.hero .sl.on+.deep.rdy{opacity:1}.hero.hasdeep{touch-action:pan-y}
 .L-full .dots{display:none}
 .L-frame .hx{text-align:center;display:flex;flex-direction:column;align-items:center;padding-top:56px}
 .L-frame .eyb,.L-frame .hb,.L-frame .hmeta{justify-content:center}
@@ -354,7 +356,8 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
     <div class="hmeta"><b id="hBr">칠곡본점</b><span id="hHr">매일 오후 5시 ~ 새벽 2시</span><span id="hTl">070-4900-2055</span></div>
   </div>
   <div class="ph">
-    <img class="sl on" src="img/grill.jpg" alt="덕산뒷고기 대표 사진" fetchpriority="high">
+    <img class="sl on" src="img/grill.jpg" alt="덕산뒷고기 대표 사진" fetchpriority="high" id="deepImg">
+    <canvas class="deep" id="deep" aria-hidden="true"></canvas>
     <img class="sl" src="img/table2.jpg" alt="덕산뒷고기 대표 사진" loading="lazy">
     <img class="sl" src="img/table.jpg" alt="덕산뒷고기 대표 사진" loading="lazy">
     <span class="stk"><i>Duksan</i><b>국내산<br>S등급</b></span>
@@ -502,7 +505,7 @@ const card=(img,n,sm,w,isNew)=>`<div class="item"><img src="${img}" alt="${n}" l
 const sl=[...document.querySelectorAll(".hero .sl")];let cur=0,paused=matchMedia("(prefers-reduced-motion: reduce)").matches,timer;
 $("#dots").innerHTML=sl.map((_,i)=>`<button type="button" data-s="${i}" aria-label="${i+1}번 사진"></button>`).join("")+`<button type="button" class="pz" id="pz" aria-label="${paused?"재생":"멈춤"}">${paused?"▶":"Ⅱ"}</button>`;
 const show=i=>{cur=(i+sl.length)%sl.length;sl.forEach((x,j)=>x.classList.toggle("on",j===cur));document.querySelectorAll("[data-s]").forEach((d,j)=>d.setAttribute("aria-current",j===cur))};
-const run=()=>{clearInterval(timer);if(!paused)timer=setInterval(()=>show(cur+1),5000)};
+const run=()=>{clearInterval(timer);if(!paused)timer=setInterval(()=>{if(cur===0&&window.dsDeep&&!window.dsDeep.done())return;show(cur+1)},5000)};
 show(0);run();
 
 function setBranch(k,push){
@@ -646,6 +649,36 @@ if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.for
 document.querySelectorAll("#vrail video").forEach(v=>{v.removeAttribute("controls");const b=v.parentNode,p=document.createElement("button");p.className="vplay";p.type="button";p.setAttribute("aria-label","영상 재생");const bar=document.createElement("div");bar.className="vbar";const i=document.createElement("i");bar.appendChild(i);b.appendChild(p);b.appendChild(bar);const tg=()=>{if(v.paused)v.play();else v.pause()};p.addEventListener("click",tg);v.addEventListener("click",tg);v.addEventListener("play",()=>b.classList.add("on","st"));v.addEventListener("pause",()=>b.classList.remove("on"));v.addEventListener("ended",()=>b.classList.remove("on"));v.addEventListener("timeupdate",()=>{if(v.duration)i.style.width=(v.currentTime/v.duration*100)+"%"});bar.addEventListener("click",e=>{const r=bar.getBoundingClientRect();if(v.duration)v.currentTime=(e.clientX-r.left)/r.width*v.duration})});
 document.querySelectorAll("#vrail video").forEach(sv=>{sv.addEventListener("play",()=>{document.querySelectorAll("#vrail video").forEach(o=>{if(o!==sv&&!o.paused)o.pause()});if(!au.paused){au.pause();ui(false)}});});
 }
+</script>
+<script>
+/* 첫 화면 불판 사진 입체 움직임: 사진은 원본 그대로, 깊이 그림(grill_depth.jpg)만큼 앞뒤가 다르게 움직임. 안 되는 기기는 원래 사진이 보임 */
+(()=>{const cv=document.getElementById("deep"),im=document.getElementById("deepImg");if(!cv||!im||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const gl=cv.getContext("webgl",{alpha:false,antialias:false,powerPreference:"low-power"});if(!gl)return;
+ const hero=cv.closest(".hero"),box=cv.parentElement,dm=new Image();
+ const V="attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}";
+ const F="precision mediump float;varying vec2 v;uniform sampler2D a,d;uniform vec2 c,m;void main(){vec2 u=(v-.5)*c*.94+.5;vec2 q=u;for(int i=0;i<8;i++){q=mix(q,u-m*(texture2D(d,q).r-.35),.6);}gl_FragColor=texture2D(a,q);}";
+ const sh=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);return o};
+ let uc,um,mx=1,raf=0,vis=true,x=0,y=0,tx=0,ty=0,hold=0,drag=null,since=0;
+ const size=()=>{const k=Math.min(devicePixelRatio||1,2),w=Math.round(box.clientWidth*k),h=Math.round(box.clientHeight*k);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+  const A=im.naturalWidth/im.naturalHeight,B=w/h;mx=B>A?1:.5+.5*B/A;gl.uniform2f(uc,B>A?1:B/A,B>A?A/B:1)};
+ const tex=(n,i)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);for(const [k,o] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,o)};
+ const lim=(n,m)=>Math.max(-m,Math.min(m,n));
+ function tick(t){raf=0;if(!vis||document.hidden)return;
+  if(im.classList.contains("on")){if(!since)since=t;if(t>hold){tx=Math.sin(t/1500)*.75;ty=Math.cos(t/2100)*.5}x+=(tx-x)*.07;y+=(ty-y)*.07;gl.uniform2f(um,x*.038*mx,y*.026);gl.drawArrays(gl.TRIANGLES,0,3)}else since=0;
+  raf=requestAnimationFrame(tick)}
+ const go=()=>{if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(tick)};
+ function start(){try{const g=gl.createProgram();gl.attachShader(g,sh(gl.VERTEX_SHADER,V));gl.attachShader(g,sh(gl.FRAGMENT_SHADER,F));gl.linkProgram(g);if(!gl.getProgramParameter(g,gl.LINK_STATUS))return;gl.useProgram(g);
+   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(g,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+   tex(0,im);tex(1,dm);gl.uniform1i(gl.getUniformLocation(g,"a"),0);gl.uniform1i(gl.getUniformLocation(g,"d"),1);uc=gl.getUniformLocation(g,"c");um=gl.getUniformLocation(g,"m");size()}catch(e){return}
+  hero.classList.add("hasdeep");cv.classList.add("rdy");
+  window.dsDeep={done:()=>!cv.classList.contains("rdy")||(!drag&&performance.now()>hold&&since&&performance.now()-since>9000)};
+  addEventListener("resize",size);new ResizeObserver(size).observe(box);
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(hero);document.addEventListener("visibilitychange",go);
+  cv.addEventListener("webglcontextlost",()=>{cv.classList.remove("rdy");vis=false});
+  hero.addEventListener("pointermove",e=>{if(e.pointerType!=="touch"){const r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;hold=performance.now()+1500}else if(drag){tx=lim(drag.a+(e.clientX-drag.x)/110,1.2);ty=lim(drag.b+(e.clientY-drag.y)/200,1);hold=performance.now()+1500}});
+  hero.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")drag={x:e.clientX,y:e.clientY,a:tx,b:ty}});
+  ["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>drag=null));go()}
+ dm.onload=()=>im.complete&&im.naturalWidth?start():im.addEventListener("load",start,{once:true});dm.src="img/grill_depth.jpg"})();
 </script>
 </body>
 </html>
