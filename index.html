@@ -334,6 +334,22 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
 .vrail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 2px 8px;scrollbar-width:thin}.vrail.one{justify-content:center}.vc{flex:0 0 min(76%,300px);margin:0;scroll-snap-align:center}.vc[hidden]{display:none}.vbox{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 12px 32px rgba(0,0,0,.25)}.vbox video{display:block;width:100%;aspect-ratio:9/16;background:#000}.vc figcaption{margin-top:10px;text-align:center;font-weight:700;word-break:keep-all}
 .vc.wide{flex-basis:min(92%,520px)}.vc.wide .vbox video{aspect-ratio:16/9}.vrail{align-items:center}
 .vbox{position:relative}.vbox video{cursor:pointer}.vplay{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;padding:0}.vplay::after{content:"";position:absolute;left:27px;top:21px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #111}.vbox.on .vplay{display:none}.vbar{position:absolute;left:0;right:0;bottom:0;height:22px;cursor:pointer;display:flex;align-items:flex-end}.vbar i{display:block;height:4px;width:0;background:#d8b25a}.vbox:not(.st) .vbar{display:none}
+
+.hero .hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1;background:#0d0d0d}
+.hero .hvid[hidden],.hero .hvai[hidden]{display:none}
+.hvai{position:absolute;z-index:3;right:12px;bottom:12px;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:20px}
+.hero:has(.hvid:not([hidden])) .stk,.hero:has(.hvid:not([hidden])) .deep,.hero:has(.hvid:not([hidden])) .dots,.hero:has(.hvid:not([hidden])) .sl{display:none!important}
+.L-full:has(.hvid:not([hidden])) .ph::after{z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.1) 38%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.92) 100%)}
+body.hvtop .fab{opacity:0;pointer-events:none}
+@media(max-width:899px){.hero.L-full:has(.hvid:not([hidden])) .hx{padding-bottom:26px}.hero.L-full:has(.hvid:not([hidden])) h1{font-size:32px;margin-top:0}.hero.L-full:has(.hvid:not([hidden])) .lead{font-size:14.5px;margin-top:10px;line-height:1.55}.hero.L-full:has(.hvid:not([hidden])) .adf{margin-top:14px}.hero.L-full:has(.hvid:not([hidden])) .hb{margin-top:16px}.hero.L-full:has(.hvid:not([hidden])) .hmeta{margin-top:14px;padding-top:12px}.hero.L-full:has(.hvid:not([hidden])) .hvid{top:-20svh;height:calc(100% + 20svh)}.hero.L-full:has(.hvid:not([hidden])) .hvid.end{top:0;height:100%;object-position:50% 0%}.hero.L-full:has(.hvid:not([hidden])) .hvid.s1{top:0;height:100%;object-position:80% 0%}}
+@media(min-width:900px){
+.hero.L-full:has(.hvid:not([hidden])){background:#0d0d0d}
+.hero.L-full:has(.hvid:not([hidden])) .ph{left:auto;width:56%}
+.hero.L-full:has(.hvid:not([hidden])) .hvid{object-position:50% 0%}
+.L-full:has(.hvid:not([hidden])) .ph::after{background:linear-gradient(90deg,#0d0d0d 0%,rgba(13,13,13,.55) 22%,rgba(13,13,13,0) 48%)}
+.hero.L-full:has(.hvid:not([hidden])) .hx{max-width:56%;justify-content:center;padding-bottom:60px}
+.hero.L-full:has(.hvid:not([hidden])) h1{font-size:clamp(52px,5.2vw,96px)}
+}
 </style>
 </head>
 <body>
@@ -358,13 +374,13 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
   <div class="ph">
     <img class="sl on" src="img/grill.jpg" alt="덕산뒷고기 대표 사진" fetchpriority="high" id="deepImg">
     <canvas class="deep" id="deep" aria-hidden="true"></canvas>
+    <video class="hvid" data-only="chilgok" muted loop playsinline preload="metadata" poster="video/hero_kd.jpg" aria-hidden="true"></video><span class="hvai" data-only="chilgok">AI로 만든 영상</span>
     <img class="sl" src="img/table2.jpg" alt="덕산뒷고기 대표 사진" loading="lazy">
     <img class="sl" src="img/table.jpg" alt="덕산뒷고기 대표 사진" loading="lazy">
     <span class="stk"><i>Duksan</i><b>국내산<br>S등급</b></span>
     <div class="dots" id="dots"></div>
   </div>
 </section>
-<section class="bleed" aria-label="고기 사진"><img src="img/grill.jpg" alt="불판 위 뒷고기" loading="lazy"><div class="wrap"><p>뽈살 · 목덜미살 · 갈매기살</p></div></section>
 
 <section class="band why" id="why"><div class="wrap ctr">
   <div class="eng">WHY DUKSAN?</div>
@@ -382,7 +398,7 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
   <div class="eng">SHORTS</div>
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><h2 class="ttl">덕산뒷고기 영상</h2><div class="nav"><button type="button" data-r="vrail" data-g="-1" aria-label="이전 영상">‹</button><button type="button" data-r="vrail" data-g="1" aria-label="다음 영상">›</button></div></div>
   <div class="vrail" id="vrail" tabindex="0" aria-label="영상 넘겨 보기">
-    <figure class="vc"><div class="vbox"><video src="video/kimdaeri.mp4" poster="video/kimdaeri.jpg" controls playsinline preload="none"></video></div><figcaption>퇴근길 김대리</figcaption></figure>
+    <figure class="vc" data-only="dongdaegu"><div class="vbox"><video src="video/kimdaeri.mp4" poster="video/kimdaeri.jpg" controls playsinline preload="none"></video></div><figcaption>퇴근길 김대리</figcaption></figure>
     <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/samonim.mp4" poster="video/samonim.jpg" controls playsinline preload="none"></video></div><figcaption>사모님의 퍼뜩 온나</figcaption></figure>
     <figure class="vc"><div class="vbox"><video src="video/cine.mp4?v=2" poster="video/cine.jpg?v=2" controls playsinline preload="none"></video></div><figcaption>숯불 위 뒷고기</figcaption></figure>
     <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/menu.mp4" poster="video/menu.jpg" controls playsinline preload="none"></video></div><figcaption>메뉴 소개</figcaption></figure>
@@ -682,5 +698,14 @@ document.querySelectorAll("#vrail video").forEach(sv=>{sv.addEventListener("play
   ["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>drag=null));go()}
  dm.onload=()=>im.complete&&im.naturalWidth?start():im.addEventListener("load",start,{once:true});dm.src="img/grill_depth.jpg"})();
 </script>
+<script>(function(){var v=document.querySelector(".hero .hvid");if(!v)return;
+var fb=function(){document.body.classList.toggle("hvtop",!v.hidden&&innerWidth<900&&scrollY<innerHeight*.6)};fb();addEventListener("scroll",fb,{passive:true});new MutationObserver(fb).observe(v,{attributes:true,attributeFilter:["hidden"]});
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;
+v.muted=true;v.addEventListener("timeupdate",function(){v.classList.toggle("end",v.currentTime>=19.95);v.classList.toggle("s1",v.currentTime<5.04)});
+var go=function(){if(v.hidden){v.pause();return}if(!v.getAttribute("src"))v.src="video/hero_kd.mp4";var p=v.play();if(p&&p.catch)p.catch(function(){})};go();
+new MutationObserver(go).observe(v,{attributes:true,attributeFilter:["hidden"]});
+if("IntersectionObserver"in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go():v.pause()})}).observe(v);
+document.addEventListener("visibilitychange",function(){document.hidden?v.pause():go()});})();</script>
 </body>
 </html>
