@@ -180,7 +180,7 @@ footer a{color:#fff}
 .top{transition:box-shadow .3s ease}
 .top.sh{box-shadow:0 4px 18px rgba(0,0,0,.08)}
 /* 내리면서 살짝 떠오르기 */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 /* 첫 화면 영상 */
 .hero video.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
@@ -188,7 +188,7 @@ footer a{color:#fff}
 .hero .in{z-index:3}.hero::after{z-index:2}
 .hero .in>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
 .hero .in>*:nth-child(2){animation-delay:.15s}.hero .in>*:nth-child(3){animation-delay:.3s}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .scrl{position:absolute;z-index:3;left:50%;bottom:26px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.8);border-radius:14px}
 .scrl::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.8s ease-in-out infinite}
 @keyframes sc{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
@@ -221,7 +221,7 @@ dialog.fc .x{all:unset;cursor:pointer;position:absolute;right:14px;top:10px;font
 body{background:var(--bg);color:var(--ink);transition:background-color .7s ease,color .7s ease}
 body.tdk{background:var(--dk);color:var(--dkt)}body.tb2{background:var(--bg2)}
 .band,.why,.menu,.faq{background:transparent!important;color:inherit!important}
-.band{padding:clamp(72px,11vw,150px) 0}
+.band{padding:clamp(56px,8vw,120px) 0}
 .top{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 body.tdk .top{background:color-mix(in srgb,var(--dk) 86%,transparent);border-color:rgba(255,255,255,.12)}
 body.tdk .top .logo{color:var(--dkt)}
@@ -242,7 +242,7 @@ h1 em,.ttl em,.hero h1 em{font-style:normal;color:var(--em)}
 .hero .ph{position:relative;overflow:hidden;background:#111}
 .hero .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hx{position:relative;z-index:3;padding:40px max(5vw,20px) 44px}
-.hx>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}.hx>*:nth-child(2){animation-delay:.12s}.hx>*:nth-child(3){animation-delay:.24s}.hx>*:nth-child(4){animation-delay:.36s}.hx>*:nth-child(5){animation-delay:.48s}
+.hx>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}.hx>*:nth-child(2){animation-delay:.05s}.hx>*:nth-child(3){animation-delay:.1s}.hx>*:nth-child(4){animation-delay:.15s}.hx>*:nth-child(5){animation-delay:.2s}
 .hero h1{font-size:clamp(40px,8.6vw,88px);line-height:1.04;margin-top:18px;text-shadow:none;letter-spacing:-.035em}
 .hero .lead{text-shadow:none;font-size:clamp(16px,1.6vw,19px);color:var(--mut);margin:22px 0 0;max-width:26em;line-height:1.7}
 .hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
@@ -348,7 +348,6 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
 
 <section class="hero L-full" id="top" aria-label="대표 사진">
   <div class="hx">
-    <div class="eyb">DUKSAN BACK MEAT · DAEGU</div>
     <h1>국내산 S등급<br><em>뒷고기</em>·냉삼 전문점</h1>
     <p class="lead">돼지 한 마리에서 조금씩만 나오는 특수부위를 매일 손질합니다.</p>
     <div class="adf" data-only="chilgok" aria-label="칠곡본점 행사"><div>생맥주 무한<b>6,900원</b></div><div data-until="2027-02-01T00:00:00+09:00">소주·맥주<b>2,000원</b><small>1월 31일까지</small></div><div>영업<b>새벽 2시</b></div></div>
@@ -360,14 +359,12 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
     <canvas class="deep" id="deep" aria-hidden="true"></canvas>
     <img class="sl" src="img/table2.jpg" alt="덕산뒷고기 대표 사진" loading="lazy">
     <img class="sl" src="img/table.jpg" alt="덕산뒷고기 대표 사진" loading="lazy">
-    <span class="stk"><i>Duksan</i><b>국내산<br>S등급</b></span>
     <div class="dots" id="dots"></div>
   </div>
 </section>
 <section class="bleed" aria-label="고기 사진"><img src="img/grill.jpg" alt="불판 위 뒷고기" loading="lazy"><div class="wrap"><p>뽈살 · 목덜미살 · 갈매기살</p></div></section>
 
 <section class="band why" id="why"><div class="wrap ctr">
-  <div class="eng">WHY DUKSAN?</div>
   <h2 class="ttl">덕산뒷고기에 오시면</h2>
   <p hidden style="margin:12px 0 0;color:#ffe1dc">칠곡과 동대구에서 동네 손님, 회식 손님이 많이 찾는 고깃집입니다.</p>
   <div class="cards">
@@ -379,7 +376,6 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
 </div></section>
 
 <section class="band shorts" id="shorts"><div class="wrap">
-  <div class="eng">SHORTS</div>
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><h2 class="ttl">덕산뒷고기 영상</h2><div class="nav"><button type="button" data-r="vrail" data-g="-1" aria-label="이전 영상">‹</button><button type="button" data-r="vrail" data-g="1" aria-label="다음 영상">›</button></div></div>
   <div class="vrail" id="vrail" tabindex="0" aria-label="영상 넘겨 보기">
     <figure class="vc"><div class="vbox"><video src="video/kimdaeri.mp4" poster="video/kimdaeri.jpg" controls playsinline preload="none"></video></div><figcaption>퇴근길 김대리</figcaption></figure>
@@ -398,14 +394,11 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
   </div>
 </div></section>
 
-<div class="mq m3" aria-hidden="true"><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span></div>
-<section class="band" style="padding-top:30px" aria-label="숫자로 보는 덕산뒷고기"><div class="wrap">
-  <h2 class="ttl" style="text-align:center">숫자로 보는 덕산뒷고기</h2>
+<section class="band" style="padding-top:30px" aria-label="덕산뒷고기 한눈에"><div class="wrap">
   <div class="nums" id="nums"></div>
 </div></section>
 
 <section class="band menu" id="menu"><div class="wrap">
-  <div class="eng">MENU</div>
   <h2 class="ttl">고민되시면 덕산세트 1번부터</h2>
   <div class="sets" id="sets"></div>
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:46px"><h3 class="sub" id="mainsT" style="margin:0">고기 · 신메뉴</h3><div class="nav"><button type="button" data-r="mains" data-g="-1" aria-label="이전 메뉴">‹</button><button type="button" data-r="mains" data-g="1" aria-label="다음 메뉴">›</button></div></div>
@@ -422,13 +415,11 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
 </div></section>
 
 <section class="band faq" id="faq"><div class="wrap ctr">
-  <div class="eng">Q&amp;A</div>
   <h2 class="ttl">자주 묻는 질문</h2>
   <div class="qa" style="text-align:left" id="qa"></div>
 </div></section>
 
 <section class="band" id="visit"><div class="wrap">
-  <div class="eng" style="color:var(--red)">VISIT</div>
   <h2 class="ttl" id="shopName">칠곡본점 오시는 길</h2>
   <div class="shop">
     <img id="shopImg" src="img/front_m.jpg" alt="매장 외관" loading="lazy">
@@ -498,7 +489,7 @@ const QA={chilgok:[["예약 되나요?","전화(070-4900-2055)로 예약을 받�
   ["처음 가면 뭘 시킬까요?","덕산세트 1번(45,000원)을 추천합니다. 뒷고기 2, 소금갈매기살 2에 셀프주먹밥과 차돌된장찌개가 같이 나옵니다."],
   ["신메뉴·생맥주 무한리필도 있어요?","신메뉴 추억의 닭똥집 8,900원, 염통구이 7,900원, 블랙새우 7,900원은 동대구점에서도 드실 수 있습니다. 생맥주 무한리필은 칠곡본점에서만 합니다."]]};
 const $=s=>document.querySelector(s);
-$("#sets").innerHTML=SETS.map(s=>`<div class="set${s[3]?" best":""}">${s[3]?'<span class="badge">BEST</span>':""}<b>${s[0]}</b><span>${s[1]}</span><div class="won">${s[2]}원</div></div>`).join("");
+$("#sets").innerHTML=SETS.map(s=>`<div class="set${s[3]?" best":""}">${s[3]?'<span class="badge">추천</span>':""}<b>${s[0]}</b><span>${s[1]}</span><div class="won">${s[2]}원</div></div>`).join("");
 const card=(img,n,sm,w,isNew)=>`<div class="item"><img src="${img}" alt="${n}" loading="lazy"><div class="t">${isNew?'<span class="new">신메뉴</span>':""}<b>${n}</b><small>${sm||"&nbsp;"}</small><span class="won">${w}원</span></div></div>`;
 
 /* hero slides */
@@ -584,7 +575,7 @@ addEventListener("scroll",()=>requestAnimationFrame(stackFx),{passive:true});add
 const RV=".band .eng,.band .ttl,.set,.item,.num,.sides,.gal,details,.shop>*,.sub,.note,.mq";
 const io=RM?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 const markRv=()=>{if(RM)return;document.querySelectorAll(RV).forEach(el=>{if(el.closest(".why .cards")||el.dataset.rv)return;el.dataset.rv=1;
-  const sib=[...el.parentElement.children].filter(x=>x.matches(RV));const j=sib.indexOf(el);el.style.setProperty("--d",(Math.min(j,5)*0.08)+"s");el.classList.add("rv");io.observe(el)})};
+  const sib=[...el.parentElement.children].filter(x=>x.matches(RV));const j=sib.indexOf(el);el.style.setProperty("--d",(Math.min(j,5)*0.05)+"s");el.classList.add("rv");io.observe(el)})};
 markRv();
 /* 지점 바꾸면 새로 그린 칸도 떠오르게 */
 const _sb=setBranch;setBranch=function(){_sb.apply(this,arguments);markRv()};
