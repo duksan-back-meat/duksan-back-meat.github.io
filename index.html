@@ -448,7 +448,7 @@ body.hvtop .fab{opacity:0;pointer-events:none}
   <div class="eng" style="color:var(--red)">VISIT</div>
   <h2 class="ttl" id="shopName">칠곡본점 오시는 길</h2>
   <div class="shop">
-    <img id="shopImg" src="img/front_m.jpg" alt="매장 외관" loading="lazy">
+    <img id="shopImg" src="img/front_m.jpg?v=2" alt="매장 외관" loading="lazy">
     <div class="info">
       <dl>
         <dt>주소</dt><dd><span id="addr"></span><button class="copy" type="button" id="copyAddr">복사</button></dd>
@@ -485,7 +485,7 @@ body.hvtop .fab{opacity:0;pointer-events:none}
 {
 const B={
   chilgok:{name:"칠곡본점",addr:"대구 북구 동천로 128-12, 1층 102호",tel:"070-4900-2055",map:"https://naver.me/x1VvDU14",hours:"매일 오후 5시 ~ 새벽 2시",
-    rsv:"전화 예약",rsvLabel:null,img:"img/front_m.jpg",screen:"img/inside.jpg",self:"img/selfbar.jpg"},
+    rsv:"전화 예약",rsvLabel:null,img:"img/front_m.jpg?v=2",screen:"img/inside.jpg",self:"img/selfbar.jpg"},
   dongdaegu:{name:"동대구점",addr:"대구 동구 동대구로99길 10",tel:"053-939-2055",map:"https://naver.me/G7VY46xF",hours:"매일 오후 5시 ~ 밤 12시",
     rsv:"전화 예약",rsvLabel:null,img:"img/d_front_w.jpg?v=4",screen:"img/d_inside_w.jpg?v=4",self:"img/d_self_w.jpg?v=4"}
 };
@@ -549,7 +549,7 @@ function setBranch(k,push){
   $("#shopImg").src=b.img;
   document.querySelector('[data-img=screen]').src=b.screen;
   document.querySelector('[data-img=self]').src=b.self;
-  $("#gal").innerHTML=GAL[k].map(n=>`<img src="img/${n}.jpg?v=3" alt="덕산뒷고기 ${b.name} 사진" loading="lazy">`).join("");
+  $("#gal").innerHTML=GAL[k].map(n=>`<img src="img/${n}.jpg?v=4" alt="덕산뒷고기 ${b.name} 사진" loading="lazy">`).join("");
   const o=ch?"dongdaegu":"chilgok";
   document.title="덕산뒷고기 "+b.name;
   if(push){try{history.replaceState(null,"","#"+k)}catch(e){location.hash=k}}
@@ -704,7 +704,7 @@ var fb=function(){document.body.classList.toggle("hvtop",!v.hidden&&innerWidth<9
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;
 v.muted=true;function hsc(){var t=v.currentTime,e=t>=19.95;v.classList.toggle("end",e);v.classList.toggle("s1",t<5.04);v.classList.toggle("k3",t>=5.04&&t<10.08);v.classList.toggle("k4",t>=10.08&&t<15.12);v.classList.toggle("k5",t>=15.12&&t<19.95);}v.addEventListener("timeupdate",hsc);
-var go=function(){if(v.hidden){v.pause();return}if(!v.getAttribute("src")){var pc=matchMedia("(min-width:900px)").matches;v.poster=pc?"video/hero_kd_pc.jpg":"video/hero_kd.jpg";v.src=pc?"video/hero_kd_pc.mp4":"video/hero_kd.mp4"};var p=v.play();if(p&&p.catch)p.catch(function(){})};go();
+var go=function(){if(v.hidden){v.pause();return}if(!v.getAttribute("src")){var pc=matchMedia("(min-width:900px)").matches;v.poster=pc?"video/hero_kd_pc.jpg":"video/hero_kd.jpg";v.src=pc?"video/hero_kd_pc.mp4":"video/hero_kd.mp4?v=2"};var p=v.play();if(p&&p.catch)p.catch(function(){})};go();
 new MutationObserver(go).observe(v,{attributes:true,attributeFilter:["hidden"]});
 if("IntersectionObserver"in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go():v.pause()})}).observe(v);
 document.addEventListener("visibilitychange",function(){document.hidden?v.pause():go()});})();</script>
