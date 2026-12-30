@@ -345,14 +345,7 @@ body.hvtop .fab{opacity:0;pointer-events:none}
 @media(min-width:900px){
 .hero.L-full:has(.hvid:not([hidden])){background:#0d0d0d}
 .hero.L-full:has(.hvid:not([hidden])) .ph{left:auto;width:56%}
-.hero.L-full:has(.hvid:not([hidden])) .ph{container-type:size;overflow:hidden}
-.hero.L-full:has(.hvid:not([hidden])) .hvid{inset:auto;top:0;left:0;width:100%;height:auto;aspect-ratio:9/16;min-height:100%;object-position:50% 0%;transform:translate3d(0,calc(0*(100cqh - 100%)),0);will-change:transform;backface-visibility:hidden}
-.hero.L-full:has(.hvid:not([hidden])) .hvid.s1{transform:translate3d(0,calc(.06*(100cqh - 100%)),0)}
-.hero.L-full:has(.hvid:not([hidden])) .hvid.k3{transform:translate3d(0,calc(.5*(100cqh - 100%)),0)}
-.hero.L-full:has(.hvid:not([hidden])) .hvid.k4{transform:translate3d(0,calc(.25*(100cqh - 100%)),0)}
-.hero.L-full:has(.hvid:not([hidden])) .hvid.k5{transform:translate3d(0,calc(.34*(100cqh - 100%)),0)}
-.hero.L-full:has(.hvid:not([hidden])) .hvid.end{transform:translate3d(0,calc(.04*(100cqh - 100%)),0)}
-.hero.L-full:has(.hvid:not([hidden])) .hvid.end.pan{transform:translate3d(0,calc(.38*(100cqh - 100%)),0);transition:transform 3.6s cubic-bezier(.45,0,.75,.7) 1.2s}
+.hero.L-full:has(.hvid:not([hidden])) .hvid,.hero.L-full:has(.hvid:not([hidden])) .hvid.s1,.hero.L-full:has(.hvid:not([hidden])) .hvid.end{object-position:50% 50%}
 .L-full:has(.hvid:not([hidden])) .ph::after{background:linear-gradient(90deg,#0d0d0d 0%,rgba(13,13,13,.55) 22%,rgba(13,13,13,0) 48%)}
 .hero.L-full:has(.hvid:not([hidden])) .hx{max-width:56%;justify-content:center;padding-bottom:60px}
 .hero.L-full:has(.hvid:not([hidden])) h1{font-size:clamp(52px,5.2vw,96px)}
@@ -708,8 +701,8 @@ document.querySelectorAll("#vrail video").forEach(sv=>{sv.addEventListener("play
 var fb=function(){document.body.classList.toggle("hvtop",!v.hidden&&innerWidth<900&&scrollY<innerHeight*.6)};fb();addEventListener("scroll",fb,{passive:true});new MutationObserver(fb).observe(v,{attributes:true,attributeFilter:["hidden"]});
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;
-v.muted=true;function hsc(){var t=v.currentTime,e=t>=19.95;v.classList.toggle("end",e);v.classList.toggle("s1",t<5.04);v.classList.toggle("k3",t>=5.04&&t<10.08);v.classList.toggle("k4",t>=10.08&&t<15.12);v.classList.toggle("k5",t>=15.12&&t<19.95);if(!e)v.classList.remove("pan");else if(!v.classList.contains("pan"))requestAnimationFrame(function(){requestAnimationFrame(function(){if(v.classList.contains("end"))v.classList.add("pan")})})}v.addEventListener("timeupdate",hsc);
-var go=function(){if(v.hidden){v.pause();return}if(!v.getAttribute("src"))v.src="video/hero_kd.mp4";var p=v.play();if(p&&p.catch)p.catch(function(){})};go();
+v.muted=true;function hsc(){var t=v.currentTime,e=t>=19.95;v.classList.toggle("end",e);v.classList.toggle("s1",t<5.04);v.classList.toggle("k3",t>=5.04&&t<10.08);v.classList.toggle("k4",t>=10.08&&t<15.12);v.classList.toggle("k5",t>=15.12&&t<19.95);}v.addEventListener("timeupdate",hsc);
+var go=function(){if(v.hidden){v.pause();return}if(!v.getAttribute("src")){var pc=matchMedia("(min-width:900px)").matches;v.poster=pc?"video/hero_kd_pc.jpg":"video/hero_kd.jpg";v.src=pc?"video/hero_kd_pc.mp4":"video/hero_kd.mp4"};var p=v.play();if(p&&p.catch)p.catch(function(){})};go();
 new MutationObserver(go).observe(v,{attributes:true,attributeFilter:["hidden"]});
 if("IntersectionObserver"in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go():v.pause()})}).observe(v);
 document.addEventListener("visibilitychange",function(){document.hidden?v.pause():go()});})();</script>
