@@ -346,6 +346,11 @@ body.hvtop .fab{opacity:0;pointer-events:none}
 .hero.L-full:has(.hvid:not([hidden])){background:#0d0d0d}
 .hero.L-full:has(.hvid:not([hidden])) .ph{left:auto;width:56%}
 .hero.L-full:has(.hvid:not([hidden])) .hvid{object-position:50% 0%}
+.hero.L-full:has(.hvid:not([hidden])) .hvid.s1{object-position:50% 6%}
+.hero.L-full:has(.hvid:not([hidden])) .hvid.k3{object-position:50% 50%}
+.hero.L-full:has(.hvid:not([hidden])) .hvid.k4{object-position:50% 25%}
+.hero.L-full:has(.hvid:not([hidden])) .hvid.k5{object-position:50% 34%}
+.hero.L-full:has(.hvid:not([hidden])) .hvid.end{object-position:50% 13%}
 .L-full:has(.hvid:not([hidden])) .ph::after{background:linear-gradient(90deg,#0d0d0d 0%,rgba(13,13,13,.55) 22%,rgba(13,13,13,0) 48%)}
 .hero.L-full:has(.hvid:not([hidden])) .hx{max-width:56%;justify-content:center;padding-bottom:60px}
 .hero.L-full:has(.hvid:not([hidden])) h1{font-size:clamp(52px,5.2vw,96px)}
@@ -701,7 +706,7 @@ document.querySelectorAll("#vrail video").forEach(sv=>{sv.addEventListener("play
 var fb=function(){document.body.classList.toggle("hvtop",!v.hidden&&innerWidth<900&&scrollY<innerHeight*.6)};fb();addEventListener("scroll",fb,{passive:true});new MutationObserver(fb).observe(v,{attributes:true,attributeFilter:["hidden"]});
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;
-v.muted=true;v.addEventListener("timeupdate",function(){v.classList.toggle("end",v.currentTime>=19.95);v.classList.toggle("s1",v.currentTime<5.04)});
+v.muted=true;var hpc=matchMedia("(min-width:900px)");function hsc(){var t=v.currentTime;v.classList.toggle("end",t>=19.95);v.classList.toggle("s1",t<5.04);v.classList.toggle("k3",t>=5.04&&t<10.08);v.classList.toggle("k4",t>=10.08&&t<15.12);v.classList.toggle("k5",t>=15.12&&t<19.95);v.style.objectPosition=(t>=20.17&&hpc.matches)?"50% "+(4+Math.min(1,(t-20.17)/4.8)*34).toFixed(1)+"%":""}v.addEventListener("timeupdate",hsc);if(v.requestVideoFrameCallback){var hrf=function(){hsc();v.requestVideoFrameCallback(hrf)};v.requestVideoFrameCallback(hrf)}
 var go=function(){if(v.hidden){v.pause();return}if(!v.getAttribute("src"))v.src="video/hero_kd.mp4";var p=v.play();if(p&&p.catch)p.catch(function(){})};go();
 new MutationObserver(go).observe(v,{attributes:true,attributeFilter:["hidden"]});
 if("IntersectionObserver"in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go():v.pause()})}).observe(v);
