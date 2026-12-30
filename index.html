@@ -416,10 +416,6 @@ body.hvtop .fab{opacity:0;pointer-events:none}
 </div></section>
 
 <div class="mq m3" aria-hidden="true"><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span><span>DUKSAN BACK MEAT · 덕산뒷고기 ·</span></div>
-<section class="band" style="padding-top:30px" aria-label="숫자로 보는 덕산뒷고기"><div class="wrap">
-  <h2 class="ttl" style="text-align:center">숫자로 보는 덕산뒷고기</h2>
-  <div class="nums" id="nums"></div>
-</div></section>
 
 <section class="band menu" id="menu"><div class="wrap">
   <div class="eng">MENU</div>
@@ -464,8 +460,8 @@ body.hvtop .fab{opacity:0;pointer-events:none}
 </div></section>
 
 <footer><div class="wrap">
-  <div><a class="logo" id="flogo" href="#top"><b>덕산</b> <i>뒷고기</i></a><div>국내산 뒷고기·냉삼 전문점</div></div>
-  <div>인스타그램 <a href="https://www.instagram.com/duksan_back_meat/">@duksan_back_meat</a><br><button type="button" class="ask" data-fc>가맹·전수창업 문의 1551-6617</button><br><a href="#admin" id="admLink" style="color:#7d7471;font-size:13px;text-decoration:none">관리자</a></div>
+  <div><a class="logo" id="flogo" href="#top"><b>덕산</b> <i>뒷고기</i></a><div>국내산 뒷고기·냉삼 전문점</div><a href="#admin" id="admLink" style="display:inline-block;margin-top:14px;color:#7d7471;font-size:13px;text-decoration:none">관리자</a></div>
+  <div>인스타그램 <a href="https://www.instagram.com/duksan_back_meat/">@duksan_back_meat</a><br><button type="button" class="ask" data-fc>가맹·전수창업 문의 1551-6617</button></div>
 </div></footer>
 
 <dialog class="fc" id="fc" aria-labelledby="fcT">
@@ -539,7 +535,7 @@ function setBranch(k,push){
   $("#sidesR").innerHTML=sd.filter(x=>x[3]).map(x=>card(`img/s_${x[3]}.jpg?v=7`,x[0],"",x[1],x[2])).join("");
   $("#sides").innerHTML=sd.filter(x=>!x[3]).map(x=>`<div><span>${x[0]}</span><span>${x[1]}원</span></div>`).join("");
   $("#mainsT").textContent="고기 · 신메뉴";
-  $("#nums").innerHTML=NUMS[k].map(n=>`<div class="num"><div class="bh">${n[0]}</div><b>${n[1]}</b><span>${n[2]}</span></div>`).join("");
+  if($("#nums"))$("#nums").innerHTML=NUMS[k].map(n=>`<div class="num"><div class="bh">${n[0]}</div><b>${n[1]}</b><span>${n[2]}</span></div>`).join("");
   $("#qa").innerHTML=QA[k].map((q,i)=>`<details${i?"":" open"}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
   $("#hours").textContent=b.hours;
   $("#shopName").textContent=b.name+" 오시는 길";
