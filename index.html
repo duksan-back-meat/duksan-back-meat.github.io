@@ -343,11 +343,11 @@ dialog.fc .pill{background:var(--ac);color:var(--acT)}
 body.hvtop .fab{opacity:0;pointer-events:none}
 @media(max-width:899px){.hero.L-full:has(.hvid:not([hidden])) .hx{padding-bottom:26px}.hero.L-full:has(.hvid:not([hidden])) h1{font-size:32px;margin-top:0}.hero.L-full:has(.hvid:not([hidden])) .lead{font-size:14.5px;margin-top:10px;line-height:1.55}.hero.L-full:has(.hvid:not([hidden])) .adf{margin-top:14px}.hero.L-full:has(.hvid:not([hidden])) .hb{margin-top:16px}.hero.L-full:has(.hvid:not([hidden])) .hmeta{margin-top:14px;padding-top:12px}.hero.L-full:has(.hvid:not([hidden])) .hvid{top:-20svh;height:calc(100% + 20svh)}.hero.L-full:has(.hvid:not([hidden])) .hvid.end{top:0;height:100%;object-position:50% 0%}.hero.L-full:has(.hvid:not([hidden])) .hvid.s1{top:0;height:100%;object-position:80% 0%}}
 @media(min-width:900px){
-.hero.L-full:has(.hvid:not([hidden])){background:#0d0d0d}
-.hero.L-full:has(.hvid:not([hidden])) .ph{left:auto;width:56%}
-.hero.L-full:has(.hvid:not([hidden])) .hvid{object-position:50% 0%}
-.L-full:has(.hvid:not([hidden])) .ph::after{background:linear-gradient(90deg,#0d0d0d 0%,rgba(13,13,13,.55) 22%,rgba(13,13,13,0) 48%)}
-.hero.L-full:has(.hvid:not([hidden])) .hx{max-width:56%;justify-content:center;padding-bottom:60px}
+.hero.L-full:has(.hvid:not([hidden])){background:radial-gradient(ellipse 60% 90% at 78% 50%,#3a2614 0%,#160f0a 55%,#0d0d0d 100%)}
+.hero.L-full:has(.hvid:not([hidden])) .ph{left:auto;right:max(5vw,40px);top:0;bottom:0;width:auto;aspect-ratio:9/16;background:transparent}
+.hero.L-full:has(.hvid:not([hidden])) .hvid{object-fit:cover;object-position:50% 50%}
+.L-full:has(.hvid:not([hidden])) .ph::after{background:linear-gradient(90deg,rgba(13,13,13,.9) 0%,rgba(13,13,13,0) 22%,rgba(13,13,13,0) 88%,rgba(13,13,13,.6) 100%)}
+.hero.L-full:has(.hvid:not([hidden])) .hx{max-width:calc(100% - (100svh - 60px)*9/16 - max(5vw,40px) - 24px);justify-content:center;padding-bottom:60px}
 .hero.L-full:has(.hvid:not([hidden])) h1{font-size:clamp(52px,5.2vw,96px)}
 }
 </style>
