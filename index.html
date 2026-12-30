@@ -399,6 +399,8 @@ body.hvtop .fab{opacity:0;pointer-events:none}
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><h2 class="ttl">덕산뒷고기 영상</h2><div class="nav"><button type="button" data-r="vrail" data-g="-1" aria-label="이전 영상">‹</button><button type="button" data-r="vrail" data-g="1" aria-label="다음 영상">›</button></div></div>
   <div class="vrail" id="vrail" tabindex="0" aria-label="영상 넘겨 보기">
     <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/samonim.mp4" poster="video/samonim.jpg" controls playsinline preload="none"></video></div><figcaption>사모님의 퍼뜩 온나</figcaption></figure>
+    <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/samonim_day.mp4" poster="video/samonim_day.jpg" controls playsinline preload="none"></video></div><figcaption>고깃집 사모님 하루</figcaption></figure>
+    <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/samonim_pa.mp4" poster="video/samonim_pa.jpg" controls playsinline preload="none"></video></div><figcaption>시댁에 파 가지러 간 날</figcaption></figure>
     <figure class="vc"><div class="vbox"><video src="video/cine.mp4?v=2" poster="video/cine.jpg?v=2" controls playsinline preload="none"></video></div><figcaption>숯불 위 뒷고기</figcaption></figure>
     <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/menu.mp4" poster="video/menu.jpg" controls playsinline preload="none"></video></div><figcaption>메뉴 소개</figcaption></figure>
     <figure class="vc" data-only="chilgok"><div class="vbox"><video src="video/dance.mp4" poster="video/dance.jpg" controls playsinline preload="none"></video></div><figcaption>가게 앞 춤판</figcaption></figure>
@@ -446,7 +448,7 @@ body.hvtop .fab{opacity:0;pointer-events:none}
   <div class="eng" style="color:var(--red)">VISIT</div>
   <h2 class="ttl" id="shopName">칠곡본점 오시는 길</h2>
   <div class="shop">
-    <img id="shopImg" src="img/front_m.jpg" alt="매장 외관" loading="lazy">
+    <img id="shopImg" src="img/front_m.jpg?v=2" alt="매장 외관" loading="lazy">
     <div class="info">
       <dl>
         <dt>주소</dt><dd><span id="addr"></span><button class="copy" type="button" id="copyAddr">복사</button></dd>
@@ -483,7 +485,7 @@ body.hvtop .fab{opacity:0;pointer-events:none}
 {
 const B={
   chilgok:{name:"칠곡본점",addr:"대구 북구 동천로 128-12, 1층 102호",tel:"070-4900-2055",map:"https://naver.me/x1VvDU14",hours:"매일 오후 5시 ~ 새벽 2시",
-    rsv:"전화 예약",rsvLabel:null,img:"img/front_m.jpg",screen:"img/inside.jpg",self:"img/selfbar.jpg"},
+    rsv:"전화 예약",rsvLabel:null,img:"img/front_m.jpg?v=2",screen:"img/inside.jpg",self:"img/selfbar.jpg"},
   dongdaegu:{name:"동대구점",addr:"대구 동구 동대구로99길 10",tel:"053-939-2055",map:"https://naver.me/G7VY46xF",hours:"매일 오후 5시 ~ 밤 12시",
     rsv:"전화 예약",rsvLabel:null,img:"img/d_front_w.jpg?v=4",screen:"img/d_inside_w.jpg?v=4",self:"img/d_self_w.jpg?v=4"}
 };
@@ -547,7 +549,7 @@ function setBranch(k,push){
   $("#shopImg").src=b.img;
   document.querySelector('[data-img=screen]').src=b.screen;
   document.querySelector('[data-img=self]').src=b.self;
-  $("#gal").innerHTML=GAL[k].map(n=>`<img src="img/${n}.jpg?v=3" alt="덕산뒷고기 ${b.name} 사진" loading="lazy">`).join("");
+  $("#gal").innerHTML=GAL[k].map(n=>`<img src="img/${n}.jpg?v=4" alt="덕산뒷고기 ${b.name} 사진" loading="lazy">`).join("");
   const o=ch?"dongdaegu":"chilgok";
   document.title="덕산뒷고기 "+b.name;
   if(push){try{history.replaceState(null,"","#"+k)}catch(e){location.hash=k}}
@@ -702,7 +704,7 @@ var fb=function(){document.body.classList.toggle("hvtop",!v.hidden&&innerWidth<9
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;
 v.muted=true;function hsc(){var t=v.currentTime,e=t>=19.95;v.classList.toggle("end",e);v.classList.toggle("s1",t<5.04);v.classList.toggle("k3",t>=5.04&&t<10.08);v.classList.toggle("k4",t>=10.08&&t<15.12);v.classList.toggle("k5",t>=15.12&&t<19.95);}v.addEventListener("timeupdate",hsc);
-var go=function(){if(v.hidden){v.pause();return}if(!v.getAttribute("src")){var pc=matchMedia("(min-width:900px)").matches;v.poster=pc?"video/hero_kd_pc.jpg":"video/hero_kd.jpg";v.src=pc?"video/hero_kd_pc.mp4":"video/hero_kd.mp4"};var p=v.play();if(p&&p.catch)p.catch(function(){})};go();
+var go=function(){if(v.hidden){v.pause();return}if(!v.getAttribute("src")){var pc=matchMedia("(min-width:900px)").matches;v.poster=pc?"video/hero_kd_pc.jpg":"video/hero_kd.jpg";v.src=pc?"video/hero_kd_pc.mp4":"video/hero_kd.mp4?v=2"};var p=v.play();if(p&&p.catch)p.catch(function(){})};go();
 new MutationObserver(go).observe(v,{attributes:true,attributeFilter:["hidden"]});
 if("IntersectionObserver"in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go():v.pause()})}).observe(v);
 document.addEventListener("visibilitychange",function(){document.hidden?v.pause():go()});})();</script>
